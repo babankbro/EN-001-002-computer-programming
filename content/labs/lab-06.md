@@ -57,15 +57,16 @@ EN-001-002 การโปรแกรมคอมพิวเตอร์
 
 โค้ดตัวอย่าง (lab06_01.py)
 
+```python
 # สร้างตาราง
 
 scores = [
 
-[85, 90, 78],
+    [85, 90, 78],
 
-[92, 88, 95],
+    [92, 88, 95],
 
-[70, 75, 80]
+    [70, 75, 80]
 
 ]
 
@@ -97,6 +98,7 @@ print(scores[0])     # [85, 90, 0]
 scores.append([88, 91, 86])
 
 print(scores)
+```
 
 
 ### ข้อที่ 2: ติดตั้ง Packages
@@ -106,15 +108,18 @@ print(scores)
 จงติดตั้ง packages ที่จำเป็น
 
 
+```python
 pip install matplotlib
 
 pip install numpy
 
 pip install pandas
+```
 
 
 ทดสอบการ import
 
+```python
 import matplotlib.pyplot as plt
 
 import numpy as np
@@ -122,6 +127,7 @@ import numpy as np
 import pandas as pd
 
 print('Import สำเร็จ!')
+```
 
 
 ### ข้อที่ 3: วาดกราฟ Scatter
@@ -133,6 +139,7 @@ print('Import สำเร็จ!')
 
 โค้ดตัวอย่าง (lab06_03.py)
 
+```python
 import matplotlib.pyplot as plt
 
 
@@ -152,6 +159,7 @@ plt.ylabel('Y')
 plt.grid(True)
 
 plt.show()
+```
 
 
 ### ข้อที่ 4: เพิ่มชื่อจุดและเส้นเชื่อม
@@ -163,6 +171,7 @@ plt.show()
 
 โค้ดตัวอย่าง (lab06_04.py)
 
+```python
 import matplotlib.pyplot as plt
 
 
@@ -180,11 +189,11 @@ plt.plot(xs, ys, 'b-', linewidth=1)  # เส้นสีน้ำเงิน
 
 for i in range(len(xs)):
 
-plt.annotate(f'P{i+1}', (xs[i], ys[i]),
+    plt.annotate(f'P{i+1}', (xs[i], ys[i]),
 
-textcoords='offset points',
+                 textcoords='offset points',
 
-xytext=(5, 5), fontsize=8)
+                 xytext=(5, 5), fontsize=8)
 
 
 plt.title('Line Plot with Labels')
@@ -194,6 +203,7 @@ plt.xlabel('X'); plt.ylabel('Y')
 plt.grid(True)
 
 plt.show()
+```
 
 
 ### ข้อที่ 5: อ่านไฟล์ points.txt
@@ -216,23 +226,26 @@ plt.show()
 
 โค้ดตัวอย่าง (lab06_05.py)
 
+```python
 import matplotlib.pyplot as plt
+```
 
 
 xs, ys = [], []
 
 
+```python
 with open('points.txt', 'r') as f:
 
-for line in f:
+    for line in f:
 
-parts = line.strip().split(',')
+        parts = line.strip().split(',')
 
-if len(parts) == 2:
+        if len(parts) == 2:
 
-xs.append(float(parts[0]))
+            xs.append(float(parts[0]))
 
-ys.append(float(parts[1]))
+            ys.append(float(parts[1]))
 
 
 plt.scatter(xs, ys)
@@ -240,6 +253,7 @@ plt.scatter(xs, ys)
 plt.title(f'Points from file ({len(xs)} จุด)')
 
 plt.show()
+```
 
 
 ### ข้อที่ 6: อ่าน CSV ด้วย pandas
@@ -251,6 +265,7 @@ plt.show()
 
 โค้ดตัวอย่าง (lab06_06.py)
 
+```python
 import pandas as pd
 
 
@@ -276,6 +291,7 @@ print()
 print('=== สถิติพื้นฐาน ===')
 
 print(df.describe())
+```
 
 
 ### ข้อที่ 7: วิเคราะห์ข้อมูล DataFrame
@@ -287,6 +303,7 @@ print(df.describe())
 
 โค้ดตัวอย่าง (lab06_07.py)
 
+```python
 import pandas as pd
 
 
@@ -311,6 +328,7 @@ print('คอลัมน์:', list(df.columns))
 # แสดงคอลัมน์ที่ต้องการ
 
 # df[['col1', 'col2']]
+```
 
 
 ข้อผิดพลาดที่พบบ่อย
@@ -325,7 +343,9 @@ ModuleNotFoundError: matplotlib
 
 ยังไม่ได้ติดตั้ง
 
+```python
 pip install matplotlib
+```
 
 FileNotFoundError
 
@@ -362,7 +382,9 @@ list of lists, index [row][col]
 
 2
 
+```python
 pip install
+```
 
 matplotlib, numpy, pandas
 
@@ -370,25 +392,33 @@ matplotlib, numpy, pandas
 
 Scatter Plot
 
+```python
 plt.scatter()
+```
 
 4
 
 Line + Labels
 
+```python
 plt.plot(), plt.annotate()
+```
 
 5
 
 อ่านไฟล์
 
+```python
 open(), split(), float()
+```
 
 6
 
 pandas CSV
 
+```python
 pd.read_csv(), describe()
+```
 
 7
 

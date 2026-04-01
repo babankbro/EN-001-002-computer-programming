@@ -57,6 +57,7 @@ EN-001-002 การโปรแกรมคอมพิวเตอร์
 
 ความรู้เรื่อง Dictionary
 
+```python
 # สร้าง dictionary
 
 person = {'name': 'Alice', 'age': 25, 'city': 'BKK'}
@@ -85,11 +86,13 @@ person.pop('city')
 
 for key, value in person.items():
 
-print(f'{key}: {value}')
+    print(f'{key}: {value}')
+```
 
 
 โค้ดตัวอย่าง (lab05_01.py)
 
+```python
 # สร้าง dictionary นักศึกษา
 
 student = {}
@@ -105,7 +108,8 @@ print('ข้อมูลนักศึกษา:')
 
 for k, v in student.items():
 
-print(f'  {k}: {v}')
+    print(f'  {k}: {v}')
+```
 
 
 ### ข้อที่ 2-7: วาดต้นไม้ด้วย Top-Down Design
@@ -115,45 +119,48 @@ print(f'  {k}: {v}')
 จงเขียนโครงร่างฟังก์ชัน tree() เพื่อวาดต้นไม้
 
 
+```python
 def tree():
 
-top_leaf()
+    top_leaf()
 
-middle_leaf()
+    middle_leaf()
 
-bottom_leaf()
+    bottom_leaf()
 
-base()
+    base()
 
 
 def top_leaf():
 
-pass  # TODO
+    pass  # TODO
 
 
 def middle_leaf():
 
-pass  # TODO
+    pass  # TODO
 
 
 def bottom_leaf():
 
-pass  # TODO
+    pass  # TODO
 
 
 def base():
 
-pass  # TODO
+    pass  # TODO
 
 
 tree()
+```
 
 
 ข้อ 3: ฟังก์ชัน line_base(nspace, ncol)
 
+```python
 def line_base(nspace, ncol):
 
-print(' ' * nspace + '#' * ncol)
+    print(' ' * nspace + '#' * ncol)
 
 
 line_base(4, 1)   # '    #'
@@ -161,80 +168,89 @@ line_base(4, 1)   # '    #'
 line_base(3, 3)   # '   ###'
 
 line_base(0, 9)   # '#########'
+```
 
 
 ข้อ 4: top_leaf()
 
+```python
 def top_leaf():
 
-line_base(4, 1)
+    line_base(4, 1)
 
-line_base(3, 3)
+    line_base(3, 3)
 
-line_base(2, 5)
+    line_base(2, 5)
+```
 
 
 ข้อ 5: base()
 
+```python
 def base():
 
-line_base(3, 3)  # ||| (ลำต้น)
+    line_base(3, 3)  # ||| (ลำต้น)
 
-line_base(3, 3)
+    line_base(3, 3)
+```
 
 
 ข้อ 6-7: โปรแกรมสมบูรณ์
 
+```python
 def line_base(nspace, ncol):
 
-print(' ' * nspace + '#' * ncol)
+    print(' ' * nspace + '#' * ncol)
 
 
 def top_leaf():
 
-line_base(4, 1)
+    line_base(4, 1)
 
-line_base(3, 3)
+    line_base(3, 3)
 
-line_base(2, 5)
+    line_base(2, 5)
 
 
 def middle_leaf():
 
-line_base(1, 7)
+    line_base(1, 7)
 
-line_base(0, 9)
+    line_base(0, 9)
 
 
 def bottom_leaf():
 
-line_base(0, 9)
+    line_base(0, 9)
 
 
 def base():
 
-for i in range(2):
+    for i in range(2):
 
-line_base(3, 3)
+        line_base(3, 3)
 
 
 def tree():
 
-top_leaf()
+    top_leaf()
 
-middle_leaf()
+    middle_leaf()
 
-bottom_leaf()
+    bottom_leaf()
 
-base()
+    base()
 
 
 tree()
+```
 
 
 ผลลัพธ์ที่คาดหวัง
 
-#
+```python
+    #
+```
 
 ###
 
@@ -255,70 +271,74 @@ tree()
 
 ข้อ 8: display(board, isConvert)
 
+```python
 def display(board, isConvert):
 
-for row in board:
+    for row in board:
 
-for cell in row:
+        for cell in row:
 
-if isConvert and cell == 0:
+            if isConvert and cell == 0:
 
-print('.', end=' ')
+                print('.', end=' ')
 
-else:
+            else:
 
-print(cell, end=' ')
+                print(cell, end=' ')
 
-print()  # ขึ้นบรรทัดใหม่
+        print()  # ขึ้นบรรทัดใหม่
 
 
 board = [
 
-[1, 2, 3],
+    [1, 2, 3],
 
-[4, 5, 6],
+    [4, 5, 6],
 
-[7, 8, 9]
+    [7, 8, 9]
 
 ]
 
 display(board, False)
+```
 
 
 ข้อ 9: check_win(board)
 
+```python
 def check_win(board):
 
-# ตรวจสอบแถวนอน
+    # ตรวจสอบแถวนอน
 
-for row in board:
+    for row in board:
 
-if row[0] == row[1] == row[2] and row[0] != 0:
+        if row[0] == row[1] == row[2] and row[0] != 0:
 
-return True
-
-
-# ตรวจสอบแถวตั้ง
-
-for col in range(3):
-
-if board[0][col] == board[1][col] == board[2][col] and board[0][col] != 0:
-
-return True
+            return True
 
 
-# ตรวจสอบแนวทแยง
+    # ตรวจสอบแถวตั้ง
 
-if board[0][0] == board[1][1] == board[2][2] and board[0][0] != 0:
+    for col in range(3):
 
-return True
+        if board[0][col] == board[1][col] == board[2][col] and board[0][col] != 0:
 
-if board[0][2] == board[1][1] == board[2][0] and board[0][2] != 0:
-
-return True
+            return True
 
 
-return False
+    # ตรวจสอบแนวทแยง
+
+    if board[0][0] == board[1][1] == board[2][2] and board[0][0] != 0:
+
+        return True
+
+    if board[0][2] == board[1][1] == board[2][0] and board[0][2] != 0:
+
+        return True
+
+
+    return False
+```
 
 
 สรุปใบงานที่ 5
@@ -343,7 +363,9 @@ Top-Down โครงร่าง
 
 3-4
 
+```python
 line_base()
+```
 
 parameter, nested call
 
@@ -355,13 +377,17 @@ Decomposition
 
 8
 
+```python
 display()
+```
 
 2D array, print format
 
 9
 
+```python
 check_win()
+```
 
 Logic, Boolean return
 

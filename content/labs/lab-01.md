@@ -56,11 +56,13 @@ Python เป็นภาษาโปรแกรมระดับสูง อ
 
 ## 2. คำสั่ง print() พื้นฐาน
 
+```python
 print('Hello, World!')
 
 print(42)
 
 print(3 + 5)
+```
 
 
 ## 3. การคำนวณใน Python
@@ -133,7 +135,9 @@ print(3 + 5)
 
 Hello IDLE
 
+```python
 >>> 2 + 2
+```
 
 4
 
@@ -155,7 +159,9 @@ Hello IDLE
 
 Python 3.x.x (main, ...) [MSC v.xxxx 64 bit ...]
 
+```python
 >>> print('Hello IDLE')
+```
 
 Hello IDLE
 
@@ -181,6 +187,7 @@ Hello IDLE
 
 โค้ดตัวอย่าง (lab01_02.py)
 
+```python
 # ข้อ 2: คำนวณนาทีในหนึ่งปี
 
 days_per_year = 365
@@ -193,6 +200,7 @@ minutes_per_hour = 60
 total_minutes = days_per_year * hours_per_day * minutes_per_hour
 
 print('จำนวนนาทีในหนึ่งปี =', total_minutes)
+```
 
 
 ผลลัพธ์ที่คาดหวัง
@@ -202,9 +210,11 @@ print('จำนวนนาทีในหนึ่งปี =', total_minutes)
 
 ต่อยอด: คำนวณนาทีในหนึ่งสัปดาห์
 
+```python
 minutes_per_week = 7 * 24 * 60
 
 print('นาทีใน 1 สัปดาห์ =', minutes_per_week)  # 10080
+```
 
 
 ### ข้อที่ 3: โปรแกรมแนะนำตัว
@@ -216,6 +226,7 @@ print('นาทีใน 1 สัปดาห์ =', minutes_per_week)  # 10080
 
 โค้ดตัวอย่าง (lab01_03.py)
 
+```python
 # ข้อ 3: โปรแกรมแนะนำตัว
 
 print('My name is [ชื่อของคุณ].')
@@ -223,6 +234,7 @@ print('My name is [ชื่อของคุณ].')
 print('I was born [วันเดือนปีเกิด].')
 
 print('My favorite color is [สีที่ชอบ].')
+```
 
 
 ผลลัพธ์ที่คาดหวัง
@@ -252,16 +264,20 @@ My favorite color is blue.
 
 โค้ดตัวอย่าง (lab01_04.py)
 
+```python
 print('*' * 28)
 
 print('*   Hello, Computer Lab!   *')
 
 print('*' * 28)
+```
 
 
 ตัวอย่างผลลัพธ์แบบที่ 2 (รูปดาว)
 
-*
+```python
+    *
+```
 
 ***
 
@@ -274,6 +290,7 @@ print('*' * 28)
 
 โค้ดตัวอย่าง (รูปสามเหลี่ยม)
 
+```python
 print('    *')
 
 print('   ***')
@@ -283,6 +300,7 @@ print('  *****')
 print(' *******')
 
 print('*********')
+```
 
 
 ### ข้อที่ 5: ติดตั้ง Visual Studio Code
@@ -347,6 +365,7 @@ print('*********')
 
 ขั้นตอนการติดตั้ง
 
+```python
 # รันใน Command Prompt:
 
 pip install notebook
@@ -355,11 +374,14 @@ pip install notebook
 # หรือรันผ่าน VS Code Terminal:
 
 pip install jupyter
+```
 
 
 การเปิด Jupyter Notebook
 
+```python
 # รันคำสั่ง:
+```
 
 jupyter notebook
 
@@ -396,7 +418,9 @@ ModuleNotFoundError
 
 ยังไม่ได้ติดตั้ง
 
+```python
 pip install ชื่อ module
+```
 
 
 สรุปใบงานที่ 1

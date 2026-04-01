@@ -39,13 +39,15 @@ Teamwork
 
 ### 1.2 โครงสร้างฟังก์ชัน
 
+```python
 def function_name(parameter1, parameter2):
 
-# body of function
+    # body of function
 
-# indentation 4 spaces
+    # indentation 4 spaces
 
-return value  # optional
+    return value  # optional
+```
 
 
 def — keyword บอกว่ากำลังนิยามฟังก์ชัน
@@ -62,11 +64,12 @@ return — ส่งค่าผลลัพธ์กลับ (อาจไม�
 
 ### 2.1 ฟังก์ชันที่ไม่มี Parameter และไม่มี Return
 
+```python
 def greet():
 
-print('Hello, World!')
+    print('Hello, World!')
 
-print('ยินดีต้อนรับ')
+    print('ยินดีต้อนรับ')
 
 
 # เรียกใช้
@@ -74,42 +77,49 @@ print('ยินดีต้อนรับ')
 greet()  # Hello, World!
 
 greet()  # เรียกซ้ำได้
+```
 
 
 ### 2.2 ฟังก์ชันที่มี Parameter
 
+```python
 def greet_user(name):
 
-print(f'Hello, {name}!')
+    print(f'Hello, {name}!')
 
 
 greet_user('Alice')  # Hello, Alice!
 
 greet_user('Bob')    # Hello, Bob!
+```
 
 
 ### 2.3 ฟังก์ชันที่มีหลาย Parameter
 
+```python
 def introduce(name, age, color):
 
-print(f'ชื่อ {name} อายุ {age} สีที่ชอบ {color}')
+    print(f'ชื่อ {name} อายุ {age} สีที่ชอบ {color}')
 
 
 introduce('Alice', 20, 'blue')
 
 introduce(name='Bob', age=25, color='red')  # Keyword args
+```
 
 
 ### 2.4 Default Parameter Values
 
+```python
 def power(base, exponent=2):  # exponent มีค่า default = 2
 
-return base ** exponent
+    return base ** exponent
 
 
 print(power(5))      # 25 (5^2)
 
 print(power(5, 3))   # 125 (5^3)
+```
 
 
 ## 3. การส่งค่ากลับ (Return Values)
@@ -117,42 +127,50 @@ print(power(5, 3))   # 125 (5^3)
 
 ### 3.1 return ค่าเดียว
 
+```python
 def celsius_to_fahrenheit(c):
 
-return (c * 9/5) + 32
+    return (c * 9/5) + 32
 
 
 f = celsius_to_fahrenheit(100)
 
 print(f)  # 212.0
+```
 
 
 ### 3.2 return หลายค่า
 
 Python สามารถ return หลายค่าได้พร้อมกัน โดยค่าจะถูกบรรจุใน tuple
 
+```python
 def min_max(numbers):
 
-return min(numbers), max(numbers)
+    return min(numbers), max(numbers)
+```
 
 
 low, high = min_max([3, 1, 4, 1, 5, 9, 2, 6])
 
+```python
 print(f'ต่ำสุด: {low}, สูงสุด: {high}')  # ต่ำสุด: 1, สูงสุด: 9
+```
 
 
 ### 3.3 ฟังก์ชันที่ไม่มี return
 
 ฟังก์ชันที่ไม่มี return statement จะคืนค่า None โดยอัตโนมัติ
 
+```python
 def display(text):
 
-print(text)
+    print(text)
 
 
 result = display('Hello')
 
 print(result)  # None
+```
 
 
 ## 4. ตัวแปร Local และ Global
@@ -179,14 +197,15 @@ Global Variable
 ประกาศนอกฟังก์ชันทุกฟังก์ชัน
 
 
+```python
 total = 0  # Global variable
 
 
 def add_to_total(amount):
 
-global total  # ต้องระบุ global จึงจะแก้ไขได้
+    global total  # ต้องระบุ global จึงจะแก้ไขได้
 
-total += amount
+    total += amount
 
 
 add_to_total(100)
@@ -194,6 +213,7 @@ add_to_total(100)
 add_to_total(50)
 
 print(total)  # 150
+```
 
 
 Best Practice: หลีกเลี่ยงการใช้ global variable ให้มากที่สุด ให้ส่งค่าผ่าน parameter และรับค่ากลับผ่าน return แทน
@@ -204,29 +224,32 @@ Best Practice: หลีกเลี่ยงการใช้ global variable 
 
 ### 5.1 *args — รับหลายค่าเป็น tuple
 
+```python
 def calculate_sum(*numbers):
 
-total = 0
+    total = 0
 
-for n in numbers:
+    for n in numbers:
 
-total += n
+        total += n
 
-return total
+    return total
 
 
 print(calculate_sum(1, 2, 3))        # 6
 
 print(calculate_sum(1, 2, 3, 4, 5))  # 15
+```
 
 
 ### 5.2 **kwargs — รับหลายค่าเป็น dictionary
 
+```python
 def display_info(**info):
 
-for key, value in info.items():
+    for key, value in info.items():
 
-print(f'{key}: {value}')
+        print(f'{key}: {value}')
 
 
 display_info(name='Alice', age=20, city='Bangkok')
@@ -236,6 +259,7 @@ display_info(name='Alice', age=20, city='Bangkok')
 # age: 20
 
 # city: Bangkok
+```
 
 
 ## 6. Call Stack และ Recursion
@@ -245,37 +269,41 @@ display_info(name='Alice', age=20, city='Bangkok')
 
 Call Stack คือกลไกที่ Python ใช้จัดการการเรียกฟังก์ชัน ทำงานแบบ LIFO (Last In First Out) เหมือนกองจาน
 
+```python
 def block():
 
-print('เริ่ม block')
+    print('เริ่ม block')
 
-line()
+    line()
 
-print('จบ block')
+    print('จบ block')
 
 
 def line():
 
-print('## แสดงเส้น ##')
+    print('## แสดงเส้น ##')
 
 
 block()
 
 # Call Stack: main → block → line → (ออกจาก line) → (ออกจาก block)
+```
 
 
 ### 6.2 Recursive Function (ฟังก์ชันเรียกตัวเอง)
 
+```python
 def factorial(n):
 
-if n <= 1:          # Base case
+    if n <= 1:          # Base case
 
-return 1
+        return 1
 
-return n * factorial(n-1)  # Recursive case
+    return n * factorial(n-1)  # Recursive case
 
 
 print(factorial(5))  # 120 (5*4*3*2*1)
+```
 
 
 ## 7. ฟังก์ชัน Built-in ที่ใช้บ่อย
@@ -286,53 +314,71 @@ print(factorial(5))  # 120 (5*4*3*2*1)
 
 ตัวอย่าง
 
+```python
 len()
+```
 
 ความยาว
 
+```python
 len('hello') = 5
 
 max()
+```
 
 ค่าสูงสุด
 
+```python
 max(3,1,4) = 4
 
 min()
+```
 
 ค่าต่ำสุด
 
+```python
 min(3,1,4) = 1
 
 sum()
+```
 
 ผลรวม
 
+```python
 sum([1,2,3]) = 6
 
 abs()
+```
 
 ค่าสัมบูรณ์
 
+```python
 abs(-5) = 5
 
 round()
+```
 
 ปัดเศษ
 
+```python
 round(3.567, 2) = 3.57
 
 sorted()
+```
 
 เรียงลำดับ
 
+```python
 sorted([3,1,2]) = [1,2,3]
 
 range()
+```
 
 ช่วงตัวเลข
 
+```python
 range(1,6) = [1,2,3,4,5]
+```
 
 
 ## 8. ตัวอย่างโปรแกรมประยุกต์
@@ -340,22 +386,23 @@ range(1,6) = [1,2,3,4,5]
 
 ### 8.1 ฟังก์ชันคำนวณเกรด
 
+```python
 def average(scores):
 
-return sum(scores) / len(scores)
+    return sum(scores) / len(scores)
 
 
 def grade(avg):
 
-if avg >= 80: return 'A'
+    if avg >= 80: return 'A'
 
-elif avg >= 70: return 'B'
+    elif avg >= 70: return 'B'
 
-elif avg >= 60: return 'C'
+    elif avg >= 60: return 'C'
 
-elif avg >= 50: return 'D'
+    elif avg >= 50: return 'D'
 
-else: return 'F'
+    else: return 'F'
 
 
 scores = [85, 72, 90, 68]
@@ -365,35 +412,37 @@ avg = average(scores)
 g = grade(avg)
 
 print(f'ค่าเฉลี่ย: {avg:.1f} เกรด: {g}')
+```
 
 
 ### 8.2 โปรแกรม ATM จำลอง
 
+```python
 balance = 10000  # ยอดเงินเริ่มต้น
 
 
 def deposit(amount):
 
-global balance
+    global balance
 
-balance += amount
+    balance += amount
 
-print(f'ฝากเงิน {amount} บาท ยอดคงเหลือ {balance} บาท')
+    print(f'ฝากเงิน {amount} บาท ยอดคงเหลือ {balance} บาท')
 
 
 def withdraw(amount):
 
-global balance
+    global balance
 
-if amount > balance:
+    if amount > balance:
 
-print('ยอดเงินไม่เพียงพอ')
+        print('ยอดเงินไม่เพียงพอ')
 
-else:
+    else:
 
-balance -= amount
+        balance -= amount
 
-print(f'ถอนเงิน {amount} บาท ยอดคงเหลือ {balance} บาท')
+        print(f'ถอนเงิน {amount} บาท ยอดคงเหลือ {balance} บาท')
 
 
 deposit(5000)   # ฝาก 5000
@@ -401,6 +450,7 @@ deposit(5000)   # ฝาก 5000
 withdraw(3000)  # ถอน 3000
 
 withdraw(15000) # ยอดเงินไม่เพียงพอ
+```
 
 
 ## 9. แบบฝึกหัดโมดูลที่ 4
@@ -438,7 +488,9 @@ withdraw(15000) # ยอดเงินไม่เพียงพอ
 
 Function
 
+```python
 def name(params): body; return value
+```
 
 Parameters
 

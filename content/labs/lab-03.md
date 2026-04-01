@@ -61,7 +61,9 @@ EN-001-002 การโปรแกรมคอมพิวเตอร์
 
 True
 
+```python
 age = 10; age > 20
+```
 
 False
 
@@ -80,6 +82,7 @@ False
 
 โค้ดตัวอย่าง
 
+```python
 # ข้อ 1a
 
 print(5 != 2)           # True
@@ -107,6 +110,7 @@ print((4 < 5) and ((2 > 3) or False))  # False
 age = 10; weight = 15
 
 print(age > 10 and weight < 20)  # False
+```
 
 
 อธิบาย: 1d
@@ -129,6 +133,7 @@ True and False = False
 
 โค้ดตัวอย่าง (ตรวจสอบอายุ)
 
+```python
 name = input('ชื่อ: ')
 
 age = int(input('อายุ: '))
@@ -136,11 +141,12 @@ age = int(input('อายุ: '))
 
 if age >= 18:
 
-print(f'{name} สมัครเลือกตั้งได้')
+    print(f'{name} สมัครเลือกตั้งได้')
 
 else:
 
-print(f'{name} อายุยังไม่ถึง 18 ปี')
+    print(f'{name} อายุยังไม่ถึง 18 ปี')
+```
 
 
 ### ข้อที่ 3: จำลองการล็อคอิน
@@ -152,6 +158,7 @@ print(f'{name} อายุยังไม่ถึง 18 ปี')
 
 โค้ดตัวอย่าง (lab03_03.py)
 
+```python
 username = input('Username: ')
 
 password = input('Password: ')
@@ -159,17 +166,18 @@ password = input('Password: ')
 
 if username == 'admin' and password == '1234':
 
-print('เข้าสู่ระบบสำเร็จ!')
+    print('เข้าสู่ระบบสำเร็จ!')
 
-print('ยินดีต้อนรับ', username)
+    print('ยินดีต้อนรับ', username)
 
 elif username == 'admin' and password != '1234':
 
-print('รหัสผ่านไม่ถูกต้อง')
+    print('รหัสผ่านไม่ถูกต้อง')
 
 else:
 
-print('ไม่พบชื่อผู้ใช้')
+    print('ไม่พบชื่อผู้ใช้')
+```
 
 
 ทดสอบกรณีต่างๆ
@@ -208,15 +216,17 @@ user
 
 โค้ดตัวอย่าง (lab03_04.py)
 
+```python
 for table in range(2, 6):  # 2, 3, 4, 5
 
-print(f'--- แม่ {table} ---')
+    print(f'--- แม่ {table} ---')
 
-for i in range(1, 6):  # 1 ถึง 5
+    for i in range(1, 6):  # 1 ถึง 5
 
-result = table * i
+        result = table * i
 
-print(f'{table} x {i} = {result}')
+        print(f'{table} x {i} = {result}')
+```
 
 
 ผลลัพธ์ที่คาดหวัง
@@ -247,18 +257,22 @@ print(f'{table} x {i} = {result}')
 
 โค้ดตัวอย่าง (lab03_05.py)
 
+```python
 row = int(input('จำนวนแถว: '))
+```
 
 col = int(input('จำนวนคอลัมน์: '))
 
 
+```python
 for r in range(row):
 
-for c in range(col):
+    for c in range(col):
 
-print('*', end='')
+        print('*', end='')
 
-print()  # ขึ้นบรรทัดใหม่
+    print()  # ขึ้นบรรทัดใหม่
+```
 
 
 ตัวอย่างผลลัพธ์ (row=3, col=5)
@@ -279,12 +293,14 @@ print()  # ขึ้นบรรทัดใหม่
 
 โค้ดตัวอย่าง (lab03_06.py)
 
+```python
 row = int(input('จำนวนแถว: '))
 
 
 for i in range(1, row + 1):
 
-print('*' * i)
+    print('*' * i)
+```
 
 
 ตัวอย่าง row=5
@@ -311,7 +327,9 @@ print('*' * i)
 
 ถ้าทายกลางช่วงเสมอ จะใช้เวลาไม่เกิน 10 ครั้ง (2^10 = 1024 > 1000)
 
+```python
 low = 1, high = 1000 → ทายกลาง 500
+```
 
 ถ้า 'น้อยไป' → low = 501
 
@@ -320,6 +338,7 @@ low = 1, high = 1000 → ทายกลาง 500
 
 โค้ดตัวอย่าง (lab03_07.py)
 
+```python
 import random
 
 secret = random.randint(1, 1000)
@@ -331,27 +350,28 @@ max_attempts = 11
 
 while attempts < max_attempts:
 
-guess = int(input(f'ทาย ({attempts+1}/{max_attempts}): '))
+    guess = int(input(f'ทาย ({attempts+1}/{max_attempts}): '))
 
-attempts += 1
+    attempts += 1
 
-if guess < secret:
+    if guess < secret:
 
-print('น้อยไป!')
+        print('น้อยไป!')
 
-elif guess > secret:
+    elif guess > secret:
 
-print('มากไป!')
+        print('มากไป!')
+
+    else:
+
+        print(f'ถูกต้อง! ทาย {attempts} ครั้ง')
+
+        break
 
 else:
 
-print(f'ถูกต้อง! ทาย {attempts} ครั้ง')
-
-break
-
-else:
-
-print(f'หมดโอกาส! ตัวเลขคือ {secret}')
+    print(f'หมดโอกาส! ตัวเลขคือ {secret}')
+```
 
 
 ### ข้อที่ 8: รับตัวเลขจนกว่าจะหยุด
@@ -363,35 +383,37 @@ print(f'หมดโอกาส! ตัวเลขคือ {secret}')
 
 โค้ดตัวอย่าง (lab03_08.py)
 
+```python
 numbers = []
 
 
 while True:
 
-user_input = input('ป้อนตัวเลข (หรือ e เพื่อออก): ')
+    user_input = input('ป้อนตัวเลข (หรือ e เพื่อออก): ')
 
-if user_input.lower() in ['e', 'exit']:
+    if user_input.lower() in ['e', 'exit']:
 
-break
+        break
 
-try:
+    try:
 
-numbers.append(float(user_input))
+        numbers.append(float(user_input))
 
-except ValueError:
+    except ValueError:
 
-print('กรุณาป้อนตัวเลขเท่านั้น')
+        print('กรุณาป้อนตัวเลขเท่านั้น')
 
 
 if numbers:
 
-avg = sum(numbers) / len(numbers)
+    avg = sum(numbers) / len(numbers)
 
-print(f'ค่าเฉลี่ยของ {len(numbers)} ตัวเลข = {avg:.2f}')
+    print(f'ค่าเฉลี่ยของ {len(numbers)} ตัวเลข = {avg:.2f}')
 
 else:
 
-print('ไม่มีข้อมูล')
+    print('ไม่มีข้อมูล')
+```
 
 
 ### ข้อที่ 10: ตัดเกรด
@@ -403,31 +425,33 @@ print('ไม่มีข้อมูล')
 
 โค้ดตัวอย่าง (lab03_10.py)
 
+```python
 score = float(input('คะแนน: '))
 
 
 if score > 80:
 
-grade = 'A'
+    grade = 'A'
 
 elif score > 70:
 
-grade = 'B'
+    grade = 'B'
 
 elif score > 60:
 
-grade = 'C'
+    grade = 'C'
 
 elif score > 50:
 
-grade = 'D'
+    grade = 'D'
 
 else:
 
-grade = 'F'
+    grade = 'F'
 
 
 print(f'คะแนน {score} เกรด {grade}')
+```
 
 
 สรุปใบงานที่ 3
@@ -458,13 +482,17 @@ if-elif-else
 
 4
 
+```python
 for ซ้อน for
+```
 
 สูตรคูณ
 
 5
 
+```python
 for ซ้อน for
+```
 
 รูปแบบ grid
 
@@ -476,13 +504,17 @@ for
 
 7
 
+```python
 while + break
+```
 
 เกมทายตัวเลข
 
 8
 
+```python
 while + input
+```
 
 รับข้อมูลต่อเนื่อง
 

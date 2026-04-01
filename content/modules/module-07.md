@@ -152,6 +152,7 @@ Ground
 
 ### 2.2 การตั้งค่า Pin
 
+```python
 from machine import Pin
 
 
@@ -168,6 +169,7 @@ button = Pin(14, Pin.IN)
 # Input with Pull-Up resistor
 
 button = Pin(14, Pin.IN, Pin.PULL_UP)
+```
 
 
 ## 3. MicroPython พื้นฐาน
@@ -175,6 +177,7 @@ button = Pin(14, Pin.IN, Pin.PULL_UP)
 
 ### 3.1 ควบคุม LED
 
+```python
 from machine import Pin
 
 import time
@@ -198,17 +201,19 @@ led.off()      # เหมือน value(0)
 
 while True:
 
-led.on()
+    led.on()
 
-time.sleep(0.5)
+    time.sleep(0.5)
 
-led.off()
+    led.off()
 
-time.sleep(0.5)
+    time.sleep(0.5)
+```
 
 
 ### 3.2 หลาย LED วนเวียน
 
+```python
 from machine import Pin
 
 import time
@@ -221,13 +226,14 @@ leds = [Pin(p, Pin.OUT) for p in pins]
 
 while True:
 
-for led in leds:
+    for led in leds:
 
-led.on()
+        led.on()
 
-time.sleep(0.2)
+        time.sleep(0.2)
 
-led.off()
+        led.off()
+```
 
 
 ## 4. Sensor และ Actuator
@@ -235,6 +241,7 @@ led.off()
 
 ### 4.1 DHT22 — วัดอุณหภูมิและความชื้น
 
+```python
 import dht
 
 from machine import Pin
@@ -247,19 +254,21 @@ sensor = dht.DHT22(Pin(4))
 
 while True:
 
-sensor.measure()
+    sensor.measure()
 
-temp = sensor.temperature()
+    temp = sensor.temperature()
 
-humidity = sensor.humidity()
+    humidity = sensor.humidity()
 
-print(f'Temp: {temp}°C, Humidity: {humidity}%')
+    print(f'Temp: {temp}°C, Humidity: {humidity}%')
 
-time.sleep(2)
+    time.sleep(2)
+```
 
 
 ### 4.2 LDR (Light Sensor) — วัดความเข้มแสง
 
+```python
 from machine import ADC, Pin
 
 
@@ -271,16 +280,19 @@ ldr.atten(ADC.ATTN_11DB)  # Full range 0-3.3V
 light_value = ldr.read()  # 0-4095
 
 print(f'แสง: {light_value}')
+```
 
 
 ### 4.3 Relay — ควบคุมอุปกรณ์ไฟฟ้า
 
+```python
 relay = Pin(26, Pin.OUT)
 
 
 relay.value(1)  # เปิดวงจร (Relay ON)
 
 relay.value(0)  # ปิดวงจร (Relay OFF)
+```
 
 
 ## 5. Wokwi Simulator
@@ -313,19 +325,23 @@ Wokwi เป็น simulator ออนไลน์สำหรับทดสอ
 
 "parts": [
 
-{ "type": "board-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0 },
+```python
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0 },
 
-{ "type": "wokwi-led", "id": "led1", "top": -100, "left": 150 }
+    { "type": "wokwi-led", "id": "led1", "top": -100, "left": 150 }
+```
 
 ],
 
 "connections": [
 
-["esp:D2", "led1:A", "green", []]
+```python
+    ["esp:D2", "led1:A", "green", []]
 
-]
+  ]
 
 }
+```
 
 
 ## 6. IoT กับ MQTT Protocol
@@ -346,6 +362,7 @@ Topic — ชื่อช่องทางส่งข้อมูล เช่
 
 ### 6.2 ตัวอย่างส่งข้อมูล MQTT จาก ESP32
 
+```python
 from umqtt.simple import MQTTClient
 
 import network
@@ -367,6 +384,7 @@ client = MQTTClient('esp32', 'broker.mqtt.cool')
 client.connect()
 
 client.publish(b'home/temp', b'25.5')
+```
 
 
 ## 7. แบบฝึกหัดโมดูลที่ 7

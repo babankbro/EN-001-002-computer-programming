@@ -69,11 +69,13 @@ True
 True
 
 
+```python
 print(5 == 5)    # True
 
 print(5 == '5')  # False (ต่างชนิด)
 
 print(10 > 3)    # True
+```
 
 
 ข้อควรระวัง: ใช้ == สำหรับเปรียบเทียบ ไม่ใช่ = (ซึ่งใช้กำหนดค่า)
@@ -106,6 +108,7 @@ not (ไม่)
 not True → False, not False → True
 
 
+```python
 age = 20
 
 has_job = True
@@ -115,6 +118,7 @@ print(age >= 18 and has_job)  # True (ทั้งสองจริง)
 print(age < 18 or has_job)    # True (อย่างน้อยหนึ่งจริง)
 
 print(not (age < 18))         # True (กลับค่า)
+```
 
 
 ## 2. คำสั่ง if-elif-else (การตัดสินใจ)
@@ -124,53 +128,59 @@ print(not (age < 18))         # True (กลับค่า)
 
 ### 2.1 รูปแบบ if เดียว
 
+```python
 # ทำงานเมื่อเงื่อนไขเป็น True เท่านั้น
 
 score = 90
 
 if score >= 80:
 
-print('เกรด A')  # ทำงาน
+    print('เกรด A')  # ทำงาน
 
 print('จบโปรแกรม')  # ทำงานเสมอ
+```
 
 
 ### 2.2 รูปแบบ if-else (สองทางเลือก)
 
+```python
 age = 16
 
 if age >= 18:
 
-print('สมัครเลือกตั้งได้')
+    print('สมัครเลือกตั้งได้')
 
 else:
 
-print('อายุไม่ถึง')  # age=16 → แสดงข้อนี้
+    print('อายุไม่ถึง')  # age=16 → แสดงข้อนี้
+```
 
 
 ### 2.3 รูปแบบ if-elif-else (หลายเงื่อนไข)
 
+```python
 score = 75
 
 if score >= 80:
 
-print('A')
+    print('A')
 
 elif score >= 70:
 
-print('B')  # ← ทำงาน (75 >= 70)
+    print('B')  # ← ทำงาน (75 >= 70)
 
 elif score >= 60:
 
-print('C')
+    print('C')
 
 elif score >= 50:
 
-print('D')
+    print('D')
 
 else:
 
-print('F')
+    print('F')
+```
 
 
 หลักการทำงาน: Python ตรวจสอบเงื่อนไขตามลำดับจากบนลงล่าง เมื่อพบเงื่อนไขที่เป็น True จะทำงานในบล็อกนั้นและข้ามส่วนที่เหลือทั้งหมด
@@ -178,56 +188,64 @@ print('F')
 
 ### 2.4 Nested if (if ซ้อน if)
 
+```python
 username = input('Username: ')
 
 password = input('Password: ')
 
 if username == 'admin':
 
-if password == '1234':
+    if password == '1234':
 
-print('เข้าสู่ระบบสำเร็จ')
+        print('เข้าสู่ระบบสำเร็จ')
+
+    else:
+
+        print('รหัสผ่านไม่ถูกต้อง')
 
 else:
 
-print('รหัสผ่านไม่ถูกต้อง')
-
-else:
-
-print('ไม่พบชื่อผู้ใช้')
+    print('ไม่พบชื่อผู้ใช้')
+```
 
 
 ## 3. การวนซ้ำ while Loop
 
+```python
 while loop ใช้วนซ้ำการทำงานตราบใดที่เงื่อนไขที่กำหนดยังเป็น True ใช้เมื่อไม่ทราบจำนวนรอบล่วงหน้า
+```
 
 
 ### 3.1 รูปแบบพื้นฐาน
 
+```python
 # วนซ้ำจนกว่าเงื่อนไขจะเป็น False
 
 count = 1
 
 while count <= 5:
 
-print(f'รอบที่ {count}')
+    print(f'รอบที่ {count}')
 
-count += 1  # อัพเดตค่าเพื่อหยุดการวนซ้ำ
+    count += 1  # อัพเดตค่าเพื่อหยุดการวนซ้ำ
 
 print('เสร็จสิ้น')
+```
 
 
 ### 3.2 ตัวอย่าง: รับข้อมูลจนกว่าจะถูกต้อง
 
+```python
 age = int(input('อายุ: '))
 
 while age < 0 or age > 120:
 
-print('กรุณาใส่อายุที่ถูกต้อง (0-120)')
+    print('กรุณาใส่อายุที่ถูกต้อง (0-120)')
 
-age = int(input('อายุ: '))
+    age = int(input('อายุ: '))
 
 print(f'อายุของคุณคือ {age} ปี')
+```
 
 
 ### 3.3 คำสั่ง break และ continue
@@ -238,32 +256,37 @@ print(f'อายุของคุณคือ {age} ปี')
 
 การใช้งาน
 
+```python
 break
+```
 
 หยุดการวนซ้ำทันที
 
 ออกจาก loop เมื่อพบเงื่อนไขพิเศษ
 
+```python
 continue
+```
 
 ข้ามรอบนี้ ไปรอบถัดไป
 
 ข้ามบางรอบที่ไม่ต้องการประมวลผล
 
 
+```python
 # ตัวอย่าง break
 
 i = 0
 
 while True:
 
-i += 1
+    i += 1
 
-if i == 5:
+    if i == 5:
 
-break  # หยุดเมื่อ i = 5
+        break  # หยุดเมื่อ i = 5
 
-print(i)  # แสดง 1, 2, 3, 4
+    print(i)  # แสดง 1, 2, 3, 4
 
 
 # ตัวอย่าง continue (แสดงเลขคู่เท่านั้น)
@@ -272,73 +295,84 @@ i = 0
 
 while i < 10:
 
-i += 1
+    i += 1
 
-if i % 2 != 0:
+    if i % 2 != 0:
 
-continue  # ข้ามเลขคี่
+        continue  # ข้ามเลขคี่
 
-print(i)  # แสดง 2, 4, 6, 8, 10
+    print(i)  # แสดง 2, 4, 6, 8, 10
+```
 
 
 ## 4. การวนซ้ำ for Loop
 
+```python
 for loop ใช้วนซ้ำสำหรับจำนวนรอบที่ทราบล่วงหน้า หรือวนซ้ำผ่านสมาชิกของ sequence (list, string, range)
+```
 
 
 ### 4.1 for กับ range()
 
+```python
 # range(start, stop, step)
 
 for i in range(5):         # 0, 1, 2, 3, 4
 
-print(i)
+    print(i)
 
 
 for i in range(1, 6):      # 1, 2, 3, 4, 5
 
-print(i)
+    print(i)
 
 
 for i in range(0, 10, 2):  # 0, 2, 4, 6, 8 (step=2)
 
-print(i)
+    print(i)
 
 
 for i in range(10, 0, -1): # 10, 9, 8, ..., 1 (นับถอยหลัง)
 
-print(i)
+    print(i)
+```
 
 
 ### 4.2 for วนผ่าน String
 
+```python
 word = 'Python'
 
 for char in word:
 
-print(char)  # P, y, t, h, o, n (ทีละตัว)
+    print(char)  # P, y, t, h, o, n (ทีละตัว)
+```
 
 
 ### 4.3 for วนผ่าน List
 
+```python
 fruits = ['apple', 'banana', 'orange']
 
 for fruit in fruits:
 
-print(f'ผลไม้: {fruit}')
+    print(f'ผลไม้: {fruit}')
+```
 
 
 ### 4.4 for loop ซ้อน (Nested for)
 
+```python
 # ตาราง 3x3
 
 for i in range(1, 4):
 
-for j in range(1, 4):
+    for j in range(1, 4):
 
-print(f'{i}x{j}={i*j}', end='  ')
+        print(f'{i}x{j}={i*j}', end='  ')
 
-print()  # ขึ้นบรรทัดใหม่
+    print()  # ขึ้นบรรทัดใหม่
+```
 
 
 ## 5. Flowchart และการออกแบบอัลกอริทึม
@@ -408,6 +442,7 @@ Input/Output
 
 ### 6.1 เกมทายตัวเลข
 
+```python
 import random
 
 secret = random.randint(1, 100)
@@ -416,51 +451,56 @@ attempts = 0
 
 while True:
 
-guess = int(input('ทายตัวเลข (1-100): '))
+    guess = int(input('ทายตัวเลข (1-100): '))
 
-attempts += 1
+    attempts += 1
 
-if guess < secret:
+    if guess < secret:
 
-print('น้อยไป!')
+        print('น้อยไป!')
 
-elif guess > secret:
+    elif guess > secret:
 
-print('มากไป!')
+        print('มากไป!')
 
-else:
+    else:
 
-print(f'ถูกต้อง! ทาย {attempts} ครั้ง')
+        print(f'ถูกต้อง! ทาย {attempts} ครั้ง')
 
-break
+        break
+```
 
 
 ### 6.2 โปรแกรมตรวจสอบจำนวนเฉพาะ
 
+```python
 def is_prime(n):
 
-if n < 2:
+    if n < 2:
 
-return False
+        return False
 
-for i in range(2, int(n**0.5)+1):
+    for i in range(2, int(n**0.5)+1):
 
-if n % i == 0:
+        if n % i == 0:
 
-return False
+            return False
 
-return True
+    return True
+```
 
 
 num = int(input('ป้อนตัวเลข: '))
 
+```python
 if is_prime(num):
 
-print(f'{num} เป็นจำนวนเฉพาะ')
+    print(f'{num} เป็นจำนวนเฉพาะ')
 
 else:
 
-print(f'{num} ไม่ใช่จำนวนเฉพาะ')
+    print(f'{num} ไม่ใช่จำนวนเฉพาะ')
+```
 
 
 ## 7. แบบฝึกหัดโมดูลที่ 3
@@ -508,11 +548,15 @@ if-elif-else
 
 ตัดสินใจแบบหลายทางเลือก ทำงานจากบนลงล่าง
 
+```python
 while loop
+```
 
 วนซ้ำตามเงื่อนไข ใช้เมื่อไม่รู้จำนวนรอบ
 
+```python
 for loop
+```
 
 วนซ้ำตามจำนวนรอบ/ผ่าน sequence
 

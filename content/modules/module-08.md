@@ -46,7 +46,9 @@ Encapsulation
 
 รวม data + method ไว้ด้วยกัน
 
+```python
 class Ball มี color และ kick()
+```
 
 Inheritance
 
@@ -58,7 +60,9 @@ Polymorphism
 
 method เดียวทำงานต่างกัน
 
+```python
 speak() ของ Dog vs Cat
+```
 
 
 ## 2. การสร้าง Class พื้นฐาน
@@ -66,13 +70,15 @@ speak() ของ Dog vs Cat
 
 ### 2.1 โครงสร้าง Class
 
+```python
 class ClassName:
 
-def method_name(self, param1, param2):
+    def method_name(self, param1, param2):
 
-self.attribute = value
+        self.attribute = value
 
-return result
+        return result
+```
 
 
 self คือ parameter พิเศษที่อ้างถึงตัว object เอง ต้องมีเป็น parameter แรกของ method ทุกตัว
@@ -80,16 +86,17 @@ self คือ parameter พิเศษที่อ้างถึงตัว 
 
 ### 2.2 ตัวอย่าง: Class Ball
 
+```python
 class Ball:
 
-def display(self):
+    def display(self):
 
-print(f'Color:{self.color}, Size:{self.size}')
+        print(f'Color:{self.color}, Size:{self.size}')
 
 
-def kick(self):
+    def kick(self):
 
-print('Ball move forward!')
+        print('Ball move forward!')
 
 
 # สร้าง object
@@ -104,6 +111,7 @@ myBall.size = 'small'
 myBall.display()  # Color:red, Size:small
 
 myBall.kick()     # Ball move forward!
+```
 
 
 ## 3. Constructor __init__
@@ -113,24 +121,25 @@ __init__ เป็น Special Method (Dunder Method) ที่ถูกเรี
 
 ### 3.1 ตัวอย่าง: Class Person
 
+```python
 class Person:
 
-def __init__(self, name, age, email):
+    def __init__(self, name, age, email):
 
-self.name = name
+        self.name = name
 
-self.age = age
+        self.age = age
 
-self.email = email
+        self.email = email
 
 
-def display(self):
+    def display(self):
 
-print(f'Name: {self.name}')
+        print(f'Name: {self.name}')
 
-print(f'Age:  {self.age}')
+        print(f'Age:  {self.age}')
 
-print(f'Email: {self.email}')
+        print(f'Email: {self.email}')
 
 
 # สร้าง object พร้อมส่งค่า
@@ -143,6 +152,7 @@ p2 = Person('Alice', 20, 'alice@gmail.com')
 p1.display()
 
 p2.display()
+```
 
 
 ## 4. Special Methods (__str__, __repr__)
@@ -152,23 +162,25 @@ p2.display()
 
 __str__ กำหนดการแสดงผลเมื่อใช้ print() กับ object
 
+```python
 class Person:
 
-def __init__(self, name, age):
+    def __init__(self, name, age):
 
-self.name = name
+        self.name = name
 
-self.age = age
+        self.age = age
 
 
-def __str__(self):
+    def __str__(self):
 
-return f'Person({self.name}, {self.age})'
+        return f'Person({self.name}, {self.age})'
 
 
 p = Person('Alice', 20)
 
 print(p)  # Person(Alice, 20)
+```
 
 
 ## 5. Inheritance (การสืบทอด)
@@ -178,42 +190,43 @@ Inheritance คือการที่ class หนึ่ง (Child/Subclass) �
 
 ### 5.1 ตัวอย่าง: Animal Hierarchy
 
+```python
 class Animal:
 
-def __init__(self, name):
+    def __init__(self, name):
 
-self.name = name
-
-
-def speak(self):
-
-print(f'{self.name} makes a sound')
+        self.name = name
 
 
-def eat(self):
+    def speak(self):
 
-print(f'{self.name} is eating')
+        print(f'{self.name} makes a sound')
+
+
+    def eat(self):
+
+        print(f'{self.name} is eating')
 
 
 # Dog สืบทอดจาก Animal
 
 class Dog(Animal):
 
-def speak(self):  # Override method
+    def speak(self):  # Override method
 
-print(f'{self.name} says Woof!')
+        print(f'{self.name} says Woof!')
 
 
-def fetch(self):  # New method
+    def fetch(self):  # New method
 
-print(f'{self.name} fetches the ball!')
+        print(f'{self.name} fetches the ball!')
 
 
 class Cat(Animal):
 
-def speak(self):
+    def speak(self):
 
-print(f'{self.name} says Meow!')
+        print(f'{self.name} says Meow!')
 
 
 dog = Dog('Rex')
@@ -228,24 +241,27 @@ dog.eat()     # Rex is eating  (สืบทอดจาก Animal)
 dog.fetch()   # Rex fetches the ball!
 
 cat.speak()   # Whiskers says Meow!
+```
 
 
 ## 6. Polymorphism
 
 Polymorphism หมายถึงความสามารถของ method เดียวกันในการทำงานต่างกันขึ้นอยู่กับชนิดของ object ทำให้โค้ดยืดหยุ่นและนำกลับมาใช้ใหม่ได้
 
+```python
 animals = [Dog('Rex'), Cat('Whiskers'), Dog('Buddy')]
 
 
 for animal in animals:
 
-animal.speak()  # แต่ละตัวพูดต่างกัน
+    animal.speak()  # แต่ละตัวพูดต่างกัน
 
 # Rex says Woof!
 
 # Whiskers says Meow!
 
 # Buddy says Woof!
+```
 
 
 ## 7. Dictionary และ JSON
@@ -255,6 +271,7 @@ Dictionary และ JSON มีโครงสร้างคล้ายกั
 
 ### 7.1 แปลง Dictionary เป็น JSON
 
+```python
 import json
 
 
@@ -273,22 +290,25 @@ print(json_str)  # {"name": "Alice", "age": 25}
 data = json.loads(json_str)
 
 print(data['name'])  # Alice
+```
 
 
 ### 7.2 อ่าน/เขียน JSON File
 
+```python
 # เขียน JSON ไฟล์
 
 with open('data.json', 'w') as f:
 
-json.dump(person, f, indent=2)
+    json.dump(person, f, indent=2)
 
 
 # อ่าน JSON ไฟล์
 
 with open('data.json', 'r') as f:
 
-data = json.load(f)
+    data = json.load(f)
+```
 
 
 ## 8. ตัวอย่างโปรแกรม OOP ขั้นสูง
@@ -296,45 +316,46 @@ data = json.load(f)
 
 ### 8.1 ระบบธนาคาร
 
+```python
 class BankAccount:
 
-def __init__(self, owner, balance=0):
+    def __init__(self, owner, balance=0):
 
-self.owner = owner
+        self.owner = owner
 
-self.__balance = balance  # Private attribute
-
-
-def deposit(self, amount):
-
-if amount > 0:
-
-self.__balance += amount
-
-print(f'ฝาก {amount} บาท')
+        self.__balance = balance  # Private attribute
 
 
-def withdraw(self, amount):
+    def deposit(self, amount):
 
-if amount > self.__balance:
+        if amount > 0:
 
-print('ยอดไม่เพียงพอ')
+            self.__balance += amount
 
-else:
-
-self.__balance -= amount
-
-print(f'ถอน {amount} บาท')
+            print(f'ฝาก {amount} บาท')
 
 
-def get_balance(self):
+    def withdraw(self, amount):
 
-return self.__balance
+        if amount > self.__balance:
+
+            print('ยอดไม่เพียงพอ')
+
+        else:
+
+            self.__balance -= amount
+
+            print(f'ถอน {amount} บาท')
 
 
-def __str__(self):
+    def get_balance(self):
 
-return f'{self.owner}: {self.__balance:,.0f} บาท'
+        return self.__balance
+
+
+    def __str__(self):
+
+        return f'{self.owner}: {self.__balance:,.0f} บาท'
 
 
 acc = BankAccount('Alice', 10000)
@@ -344,6 +365,7 @@ acc.deposit(5000)
 acc.withdraw(3000)
 
 print(acc)  # Alice: 12,000 บาท
+```
 
 
 ## 9. แบบฝึกหัดโมดูลที่ 8

@@ -83,18 +83,22 @@ Method คือฟังก์ชันที่อยู่ใน class กำ
 
 1d. ตัวอย่างสร้าง object Ball
 
+```python
 myBall = Ball()
 
 myBall.color = 'red'
 
 myBall.size = 10
+```
 
 
 1e. เรียก method bark() ของ dog
 
+```python
 dog = Dog()
 
 dog.bark()
+```
 
 
 ### ข้อที่ 2: Class Person พื้นฐาน
@@ -106,15 +110,16 @@ dog.bark()
 
 โค้ดตัวอย่าง (lab08_02.py)
 
+```python
 class Person:
 
-def display(self):
+    def display(self):
 
-print(f'Name: {self.name}')
+        print(f'Name: {self.name}')
 
-print(f'Age: {self.age}')
+        print(f'Age: {self.age}')
 
-print(f'Email: {self.email}')
+        print(f'Email: {self.email}')
 
 
 # สร้าง object
@@ -128,6 +133,7 @@ person.age = 30
 person.email = 'sarayut.go@ksu.ac.th'
 
 person.display()
+```
 
 
 ผลลัพธ์
@@ -148,24 +154,25 @@ Email: sarayut.go@ksu.ac.th
 
 โค้ดตัวอย่าง (lab08_03.py)
 
+```python
 class Person:
 
-def __init__(self, name, age, email):
+    def __init__(self, name, age, email):
 
-self.name = name
+        self.name = name
 
-self.age = age
+        self.age = age
 
-self.email = email
+        self.email = email
 
 
-def display(self):
+    def display(self):
 
-print(f'Name: {self.name}')
+        print(f'Name: {self.name}')
 
-print(f'Age: {self.age}')
+        print(f'Age: {self.age}')
 
-print(f'Email: {self.email}')
+        print(f'Email: {self.email}')
 
 
 # สร้าง 2 person
@@ -180,6 +187,7 @@ person1.display()
 print()
 
 person2.display()
+```
 
 
 ### ข้อที่ 4: __str__ Method
@@ -191,38 +199,40 @@ person2.display()
 
 โค้ดตัวอย่าง (lab08_04.py)
 
+```python
 class Person:
 
-def __init__(self, name, age, email):
+    def __init__(self, name, age, email):
 
-self.name = name
+        self.name = name
 
-self.age = age
+        self.age = age
 
-self.email = email
-
-
-def display(self):
-
-print(f'Name: {self.name}')
-
-print(f'Age: {self.age}')
-
-print(f'Email: {self.email}')
+        self.email = email
 
 
-def __str__(self):
+    def display(self):
 
-return (f'Name: {self.name}\n'
+        print(f'Name: {self.name}')
 
-f'Age: {self.age}\n'
+        print(f'Age: {self.age}')
 
-f'Email: {self.email}')
+        print(f'Email: {self.email}')
+
+
+    def __str__(self):
+
+        return (f'Name: {self.name}\n'
+
+                f'Age: {self.age}\n'
+
+                f'Email: {self.email}')
 
 
 person1 = Person('Sarayut', 40, 's@ksu.ac.th')
 
 print(person1)  # ใช้ __str__ อัตโนมัติ
+```
 
 
 ### ข้อที่ 5: HotDog Class
@@ -234,43 +244,44 @@ print(person1)  # ใช้ __str__ อัตโนมัติ
 
 โค้ดตัวอย่าง (lab08_05.py)
 
+```python
 class HotDog:
 
-def __init__(self):
+    def __init__(self):
 
-self.cooked_level = 0
+        self.cooked_level = 0
 
-self.condiments = []
-
-
-def cook(self, time):
-
-self.cooked_level += time
+        self.condiments = []
 
 
-def addCodiment(self, condiment):
+    def cook(self, time):
 
-self.condiments.append(condiment)
-
-
-def __str__(self):
-
-if self.cooked_level <= 3:
-
-cooked_str = 'Raw'
-
-elif self.cooked_level <= 7:
-
-cooked_str = 'Grilled'
-
-else:
-
-cooked_str = 'Burnt!'
+        self.cooked_level += time
 
 
-condiment_str = ', '.join(self.condiments) if self.condiments else 'None'
+    def addCodiment(self, condiment):
 
-return f'Hot dog: {cooked_str} | Condiments: {condiment_str}'
+        self.condiments.append(condiment)
+
+
+    def __str__(self):
+
+        if self.cooked_level <= 3:
+
+            cooked_str = 'Raw'
+
+        elif self.cooked_level <= 7:
+
+            cooked_str = 'Grilled'
+
+        else:
+
+            cooked_str = 'Burnt!'
+
+
+        condiment_str = ', '.join(self.condiments) if self.condiments else 'None'
+
+        return f'Hot dog: {cooked_str} | Condiments: {condiment_str}'
 
 
 myDog = HotDog()
@@ -288,6 +299,7 @@ myDog.addCodiment('ketchup')
 myDog.addCodiment('mustard')
 
 print(myDog)
+```
 
 
 ### ข้อที่ 6: Inheritance
@@ -299,63 +311,70 @@ print(myDog)
 
 pet.py
 
+```python
 class Pet:
 
-def __init__(self, name, breed, age):
+    def __init__(self, name, breed, age):
 
-self.name = name
+        self.name = name
 
-self.breed = breed
+        self.breed = breed
 
-self.age = age
-
-
-def display_info(self):
-
-return f'{self.name} ({self.breed}) อายุ {self.age} ปี'
+        self.age = age
 
 
-def makeSound(self):
+    def display_info(self):
 
-return f'{self.name} makes a sound'
+        return f'{self.name} ({self.breed}) อายุ {self.age} ปี'
+
+
+    def makeSound(self):
+
+        return f'{self.name} makes a sound'
+```
 
 
 dog.py
 
+```python
 from pet import Pet
 
 
 class Dog(Pet):
 
-def makeSound(self):
+    def makeSound(self):
 
-return f'{self.name} says: Woof!'
+        return f'{self.name} says: Woof!'
 
 
-def fetch(self):
+    def fetch(self):
 
-return f'{self.name} fetches the ball!'
+        return f'{self.name} fetches the ball!'
+```
 
 
 cat.py
 
+```python
 from pet import Pet
 
 
 class Cat(Pet):
 
-def makeSound(self):
+    def makeSound(self):
 
-return f'{self.name} says: Meow!'
+        return f'{self.name} says: Meow!'
 
 
-def purr(self):
+    def purr(self):
 
-return f'{self.name} is purring...'
+        return f'{self.name} is purring...'
+```
 
 
 main.py
 
+```python
 from dog import Dog
 
 from cat import Cat
@@ -375,6 +394,7 @@ cat1 = Cat('Whiskers', 'Siamese', 2)
 print(cat1.display_info())
 
 print(cat1.makeSound())
+```
 
 
 ข้อผิดพลาดที่พบบ่อย
@@ -405,7 +425,9 @@ define class ก่อน
 
 ImportError
 
+```python
 import ผิด path
+```
 
 ตรวจสอบชื่อไฟล์และ path
 
@@ -428,19 +450,25 @@ Class, Object, Attribute, Method
 
 Class พื้นฐาน
 
+```python
 def class, self
+```
 
 3
 
 Constructor
 
+```python
 __init__(self, ...)
+```
 
 4
 
 __str__
 
+```python
 print(object)
+```
 
 5
 
@@ -452,7 +480,9 @@ HotDog, state management
 
 Inheritance
 
+```python
 class Child(Parent):
+```
 
 7-10
 

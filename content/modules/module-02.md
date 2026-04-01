@@ -17,6 +17,7 @@
 
 ใช้เครื่องหมาย = ในการกำหนดค่า (ไม่ใช่การเปรียบเทียบเท่ากับ!)
 
+```python
 teacher_name = 'Mr. Sarayut'  # ตัวแปรชนิด string
 
 age = 37                       # ตัวแปรชนิด int
@@ -24,6 +25,7 @@ age = 37                       # ตัวแปรชนิด int
 gpa = 3.75                     # ตัวแปรชนิด float
 
 is_teacher = True              # ตัวแปรชนิด bool
+```
 
 
 ### 1.2 กฎการตั้งชื่อตัวแปร
@@ -80,7 +82,9 @@ Python มีชนิดข้อมูลพื้นฐาน 4 ประเ�
 
 ตัวอย่าง
 
+```python
 type()
+```
 
 int
 
@@ -117,6 +121,7 @@ True, False
 
 ### 2.1 การตรวจสอบชนิดข้อมูล
 
+```python
 print(type(5))       # <class 'int'>
 
 print(type(5.0))     # <class 'float'>
@@ -124,15 +129,18 @@ print(type(5.0))     # <class 'float'>
 print(type('5'))     # <class 'str'>
 
 print(type(True))    # <class 'bool'>
+```
 
 
 ### 2.2 String (ข้อความ)
 
 String คือลำดับของอักขระ (Sequence of Characters) ที่อยู่ในเครื่องหมาย single quotes '' หรือ double quotes ""
 
+```python
 name = 'Sarayut'
 
 sentence = "I love Python"
+```
 
 multi = '''สามารถ
 
@@ -189,11 +197,15 @@ Method
 
 'bat'
 
+```python
 len()
+```
 
 ความยาว string
 
+```python
 len('hello')
+```
 
 5
 
@@ -204,6 +216,7 @@ len('hello')
 
 วิธีที่ 1: f-string (แนะนำ)
 
+```python
 name = 'Alice'
 
 age = 20
@@ -220,16 +233,21 @@ pi = 3.14159
 print(f'pi = {pi:.2f}')  # แสดง 2 ตำแหน่งทศนิยม
 
 # ผลลัพธ์: pi = 3.14
+```
 
 
 วิธีที่ 2: .format()
 
+```python
 print('ชื่อ: {}, อายุ: {}'.format('Alice', 20))
+```
 
 
 วิธีที่ 3: % operator (เก่า)
 
+```python
 print('ชื่อ: %s, อายุ: %d' % ('Alice', 20))
+```
 
 
 ## 3. การแปลงชนิดข้อมูล (Type Conversion)
@@ -244,39 +262,56 @@ print('ชื่อ: %s, อายุ: %d' % ('Alice', 20))
 
 ผลลัพธ์
 
+```python
 int()
+```
 
 จำนวนเต็ม
 
+```python
 int('5'), int(3.9)
+```
 
 5, 3 (ตัดทศนิยม)
 
+```python
 float()
+```
 
 ทศนิยม
 
+```python
 float('3.14'), float(5)
+```
 
 3.14, 5.0
 
+```python
 str()
+```
 
 ข้อความ
 
+```python
 str(100), str(3.14)
+```
 
 '100', '3.14'
 
+```python
 bool()
+```
 
 boolean
 
+```python
 bool(0), bool(1)
+```
 
 False, True
 
 
+```python
 # ตัวอย่างการใช้งาน
 
 age_str = '25'           # ได้จาก input()
@@ -286,15 +321,18 @@ age_int = int(age_str)   # แปลงเป็น int
 next_year = age_int + 1  # คำนวณได้แล้ว
 
 print(f'ปีหน้าอายุ {next_year}')  # ปีหน้าอายุ 26
+```
 
 
 ข้อควรระวัง:
 
+```python
 int('abc') จะเกิด ValueError เพราะ 'abc' ไม่ใช่ตัวเลข
 
 int(3.9) ได้ 3 ไม่ใช่ 4 (ตัดทศนิยมทิ้ง ไม่ปัดขึ้น)
 
 int('5.5') จะเกิด ValueError ต้องใช้ float('5.5') ก่อน แล้ว int()
+```
 
 
 ## 4. การรับข้อมูลจากผู้ใช้ (input())
@@ -303,24 +341,31 @@ int('5.5') จะเกิด ValueError ต้องใช้ float('5.5') ก�
 
 name = input('กรุณาพิมพ์ชื่อ: ')
 
+```python
 print(f'สวัสดี {name}')
+```
 
 
 ### 4.1 รับตัวเลขจาก input()
 
 เนื่องจาก input() คืนค่าเป็น string เสมอ หากต้องการใช้เป็นตัวเลขต้องแปลงชนิดก่อน:
 
+```python
 age = int(input('อายุ: '))          # แปลงเป็น int
 
 height = float(input('ส่วนสูง (cm): '))  # แปลงเป็น float
+```
 
 
 ### 4.2 ตัวอย่างโปรแกรมรับข้อมูล
 
+```python
 # โปรแกรมแนะนำตัว
+```
 
 name = input('ชื่อของคุณ: ')
 
+```python
 age = int(input('อายุ: '))
 
 fav_color = input('สีที่ชอบ: ')
@@ -328,6 +373,7 @@ fav_color = input('สีที่ชอบ: ')
 print(f'สวัสดี ฉันชื่อ {name} อายุ {age} ปี')
 
 print(f'สีที่ฉันชอบคือ {fav_color}')
+```
 
 
 ## 5. ตัวดำเนินการทางคณิตศาสตร์และการคำนวณ
@@ -408,56 +454,73 @@ print(f'สีที่ฉันชอบคือ {fav_color}')
 
 เทียบเท่ากับ
 
+```python
 x += 5
+```
 
 เพิ่มค่า
 
+```python
 x = x + 5
 
 x -= 3
+```
 
 ลดค่า
 
+```python
 x = x - 3
 
 x *= 2
+```
 
 คูณค่า
 
+```python
 x = x * 2
 
 x /= 4
+```
 
 หารค่า
 
+```python
 x = x / 4
+```
 
 x **= 2
 
 ยกกำลังค่า
 
+```python
 x = x ** 2
+```
 
 x //= 3
 
 หารเต็มค่า
 
+```python
 x = x // 3
+```
 
 
 ### 5.3 ตัวอย่างโปรแกรมคำนวณ
 
 แปลงอุณหภูมิ Celsius เป็น Fahrenheit
 
+```python
 celsius = float(input('อุณหภูมิ Celsius: '))
 
 fahrenheit = (celsius * 9/5) + 32
 
 print(f'{celsius}°C = {fahrenheit:.1f}°F')
+```
 
 
 คำนวณ BMI
 
+```python
 weight = float(input('น้ำหนัก (kg): '))
 
 height = float(input('ส่วนสูง (m): '))
@@ -465,6 +528,7 @@ height = float(input('ส่วนสูง (m): '))
 bmi = weight / (height ** 2)
 
 print(f'BMI = {bmi:.2f}')
+```
 
 
 ## 6. การใช้ตัวดำเนินการกับ String
@@ -474,6 +538,7 @@ String สามารถใช้กับตัวดำเนินการ�
 
 ### 6.1 การต่อ String (+)
 
+```python
 first = 'Hello'
 
 second = ' World'
@@ -481,19 +546,23 @@ second = ' World'
 result = first + second
 
 print(result)  # Hello World
+```
 
 
 ### 6.2 การซ้ำ String (*)
 
+```python
 text = 'abc'
 
 print(text * 3)  # abcabcabc
 
 print('-' * 30)  # เส้นขีด 30 ตัว
+```
 
 
 ### 6.3 การเข้าถึงอักขระใน String (Indexing)
 
+```python
 word = 'Python'
 
 print(word[0])   # P (index แรก)
@@ -501,6 +570,7 @@ print(word[0])   # P (index แรก)
 print(word[-1])  # n (index สุดท้าย)
 
 print(word[1:4]) # yth (slicing)
+```
 
 
 ## 7. แบบฝึกหัดโมดูลที่ 2
@@ -521,6 +591,7 @@ print(word[1:4]) # yth (slicing)
 
 ### 7.2 ตัวอย่างคำตอบ: คำนวณค่าเฉลี่ยคะแนน
 
+```python
 score1 = float(input('คะแนนวิชา 1: '))
 
 score2 = float(input('คะแนนวิชา 2: '))
@@ -530,6 +601,7 @@ score3 = float(input('คะแนนวิชา 3: '))
 average = (score1 + score2 + score3) / 3
 
 print(f'ค่าเฉลี่ย: {average:.2f}')
+```
 
 
 ### 7.3 คำถามทบทวน
@@ -542,7 +614,9 @@ f-string คืออะไร? ให้ยกตัวอย่างการ
 
 ความแตกต่างระหว่าง / และ // ใน Python คืออะไร?
 
+```python
 int('3.14') ทำงานได้หรือไม่? ถ้าไม่ได้จะทำอย่างไร?
+```
 
 
 ## 8. สรุปโมดูลที่ 2
@@ -569,9 +643,11 @@ f'{variable}' สำหรับแทรกค่าตัวแปรใน st
 
 Type Conversion
 
+```python
 int(), float(), str(), bool() สำหรับแปลงชนิด
 
 input()
+```
 
 รับข้อมูลจากผู้ใช้ คืนค่าเป็น string เสมอ
 

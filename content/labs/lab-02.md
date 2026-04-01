@@ -61,7 +61,9 @@ EN-001-002 การโปรแกรมคอมพิวเตอร์
 
 ตัวอย่าง
 
+```python
 type()
+```
 
 int
 
@@ -98,20 +100,24 @@ True, False
 
 ## 2. การแปลงชนิดข้อมูล
 
+```python
 int('5')     # → 5
 
 float('3.14')# → 3.14
 
 str(100)     # → '100'
+```
 
 
 ## 3. input() และ type conversion
 
+```python
 name = input('ชื่อ: ')           # รับ string
 
 age = int(input('อายุ: '))       # รับแล้วแปลงเป็น int
 
 score = float(input('คะแนน: '))  # รับแล้วแปลงเป็น float
+```
 
 
 ### ข้อที่ 1: ทดสอบชนิดข้อมูล
@@ -129,31 +135,41 @@ score = float(input('คะแนน: '))  # รับแล้วแปลง�
 
 ผลลัพธ์
 
+```python
 type(5)
+```
 
 int
 
 <class 'int'>
 
+```python
 type(5.0)
+```
 
 float
 
 <class 'float'>
 
+```python
 type('5.0')
+```
 
 str
 
 <class 'str'>
 
+```python
 type("5.0")
+```
 
 str
 
 <class 'str'>
 
+```python
 type(3 + 2.2)
+```
 
 float
 
@@ -162,6 +178,7 @@ float
 
 โค้ดตัวอย่าง (lab02_01.py)
 
+```python
 # ข้อ 1: ทดสอบชนิดข้อมูล
 
 print('a:', type(5))
@@ -173,6 +190,7 @@ print('c:', type('5.0'))
 print('d:', type("5.0"))
 
 print('e:', type(3 + 2.2))
+```
 
 
 อธิบายเพิ่มเติม
@@ -242,6 +260,7 @@ int + float = float (Python แปลงให้อัตโนมัติ)
 
 โค้ดตัวอย่าง (lab02_02.py)
 
+```python
 print('a. 3 * 2 =', 3 * 2)
 
 print('b. 3 ** 2 =', 3 ** 2)
@@ -251,6 +270,7 @@ print('c. 4 + 3 / 2 =', 4 + 3 / 2)
 print('d. 4 + 5 % (2 + 2) * 5 =', 4 + 5 % (2 + 2) * 5)
 
 print('e. 10 // 3 =', 10 // 3)
+```
 
 
 ### ข้อที่ 3: ตัวแปร 5 ตัวพร้อม String Format
@@ -262,14 +282,19 @@ print('e. 10 // 3 =', 10 // 3)
 
 โค้ดตัวอย่าง (lab02_03.py)
 
+```python
 # ตัวแปร 5 ตัว
+```
 
 name = 'สารายุทธ กนวิรัตน์'   # str
 
+```python
 birth_day = 9                  # int
+```
 
 birth_month = 'พฤศจิกายน'    # str
 
+```python
 birth_year = 1986              # int
 
 color = 'น้ำเงิน'             # str
@@ -282,6 +307,7 @@ print(f'ชื่อ: {name}')
 print(f'วันเกิด: {birth_day} {birth_month} {birth_year}')
 
 print(f'สีที่ชอบ: {color}')
+```
 
 
 ผลลัพธ์ที่คาดหวัง
@@ -302,16 +328,20 @@ print(f'สีที่ชอบ: {color}')
 
 สูตรการแปลง
 
+```python
 Fahrenheit = (Celsius × 9/5) + 32
+```
 
 
 โค้ดตัวอย่าง (lab02_04.py)
 
+```python
 celsius = float(input('อุณหภูมิ (Celsius): '))
 
 fahrenheit = (celsius * 9/5) + 32
 
 print(f'{celsius}°C = {fahrenheit:.2f}°F')
+```
 
 
 ผลลัพธ์ตัวอย่าง
@@ -353,6 +383,7 @@ Fahrenheit ที่ถูกต้อง
 
 โค้ดตัวอย่าง (lab02_05.py)
 
+```python
 name = input('ชื่อ: ')
 
 birth_day = int(input('วันเกิด (วัน): '))
@@ -371,11 +402,14 @@ print(f'ชื่อ: {name}')
 print(f'วันเกิด: {birth_day} {birth_month} {birth_year}')
 
 print(f'สีที่ชอบ: {color}')
+```
 
 
 ⚠ ข้อควรระวัง
 
+```python
 input() คืนค่าเป็น string เสมอ ต้องใช้ int() หรือ float() แปลงก่อนนำไปคำนวณ
+```
 
 
 ### ข้อที่ 6: หาค่าเฉลี่ย 3 จำนวน
@@ -387,6 +421,7 @@ input() คืนค่าเป็น string เสมอ ต้องใช้
 
 โค้ดตัวอย่าง (lab02_06.py)
 
+```python
 a = int(input('จำนวนที่ 1: '))
 
 b = int(input('จำนวนที่ 2: '))
@@ -397,6 +432,7 @@ c = int(input('จำนวนที่ 3: '))
 average = (a + b + c) / 3
 
 print(f'ค่าเฉลี่ยของ {a}, {b}, {c} = {average:.2f}')
+```
 
 
 ผลลัพธ์ตัวอย่าง
@@ -416,6 +452,7 @@ print(f'ค่าเฉลี่ยของ {a}, {b}, {c} = {average:.2f}')
 
 สูตร: เส้นรอบรูป = 2 × (กว้าง + ยาว)
 
+```python
 width = float(input('ความกว้าง: '))
 
 length = float(input('ความยาว: '))
@@ -427,12 +464,14 @@ area = width * length
 print(f'เส้นรอบรูป = {perimeter}')
 
 print(f'พื้นที่ = {area}')
+```
 
 
 ข้อ 8: คำนวณพื้นที่วงกลม
 
 สูตร: พื้นที่ = π × r²
 
+```python
 import math
 
 radius = float(input('รัศมี: '))
@@ -440,6 +479,7 @@ radius = float(input('รัศมี: '))
 area = math.pi * radius ** 2
 
 print(f'พื้นที่วงกลม = {area:.4f}')
+```
 
 
 ข้อผิดพลาดที่พบบ่อยในใบงาน 2
@@ -487,7 +527,9 @@ input ไม่ใช่ตัวเลข
 
 ชนิดข้อมูล
 
+```python
 type(), int/float/str/bool
+```
 
 2
 
@@ -505,13 +547,17 @@ variable, f-string
 
 แปลงอุณหภูมิ
 
+```python
 float(), สูตรคำนวณ
+```
 
 5
 
 รับ input
 
+```python
 input(), int(), float()
+```
 
 6
 

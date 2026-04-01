@@ -149,25 +149,29 @@ diagram.json สำหรับ LED เดียว
 
 "parts": [
 
-{"type":"board-esp32-devkit-v1","id":"esp","top":0,"left":0},
+```python
+    {"type":"board-esp32-devkit-v1","id":"esp","top":0,"left":0},
 
-{"type":"wokwi-resistor","id":"r1","top":-50,"left":100},
+    {"type":"wokwi-resistor","id":"r1","top":-50,"left":100},
 
-{"type":"wokwi-led","id":"led1","top":-100,"left":150}
+    {"type":"wokwi-led","id":"led1","top":-100,"left":150}
+```
 
 ],
 
 "connections": [
 
-["esp:D2","r1:1","green",[]],
+```python
+    ["esp:D2","r1:1","green",[]],
 
-["r1:2","led1:A","green",[]],
+    ["r1:2","led1:A","green",[]],
 
-["led1:C","esp:GND","black",[]]
+    ["led1:C","esp:GND","black",[]]
 
-]
+  ]
 
 }
+```
 
 
 ### ข้อที่ 3: LED กระพริบ
@@ -179,6 +183,7 @@ diagram.json สำหรับ LED เดียว
 
 โค้ดตัวอย่าง (main.py)
 
+```python
 from machine import Pin
 
 import time
@@ -189,13 +194,14 @@ led = Pin(2, Pin.OUT)
 
 while True:
 
-led.on()
+    led.on()
 
-time.sleep(0.5)
+    time.sleep(0.5)
 
-led.off()
+    led.off()
 
-time.sleep(0.5)
+    time.sleep(0.5)
+```
 
 
 ### ข้อที่ 4: LED หมุนเวียน 4 หลอด
@@ -207,6 +213,7 @@ time.sleep(0.5)
 
 โค้ดตัวอย่าง (main.py)
 
+```python
 from machine import Pin
 
 import time
@@ -219,13 +226,14 @@ leds = [Pin(p, Pin.OUT) for p in pins]
 
 while True:
 
-for led in leds:
+    for led in leds:
 
-led.on()
+        led.on()
 
-time.sleep(0.2)
+        time.sleep(0.2)
 
-led.off()
+        led.off()
+```
 
 
 ### ข้อที่ 5: DHT22 อ่านอุณหภูมิ
@@ -256,6 +264,7 @@ GND
 
 โค้ดตัวอย่าง (main.py)
 
+```python
 import dht
 
 from machine import Pin
@@ -268,15 +277,16 @@ sensor = dht.DHT22(Pin(4))
 
 while True:
 
-sensor.measure()
+    sensor.measure()
 
-temp = sensor.temperature()
+    temp = sensor.temperature()
 
-humidity = sensor.humidity()
+    humidity = sensor.humidity()
 
-print(f'Temp: {temp}C, Humidity: {humidity}%')
+    print(f'Temp: {temp}C, Humidity: {humidity}%')
 
-time.sleep(2)
+    time.sleep(2)
+```
 
 
 ### ข้อที่ 6: Relay ทำงาน 5 วินาที
@@ -288,6 +298,7 @@ time.sleep(2)
 
 โค้ดตัวอย่าง
 
+```python
 from machine import Pin
 
 import time
@@ -298,18 +309,19 @@ relay = Pin(26, Pin.OUT)
 
 while True:
 
-relay.value(1)  # เปิด
+    relay.value(1)  # เปิด
 
-print('Relay ON')
+    print('Relay ON')
 
-time.sleep(5)
+    time.sleep(5)
 
 
-relay.value(0)  # ปิด
+    relay.value(0)  # ปิด
 
-print('Relay OFF')
+    print('Relay OFF')
 
-time.sleep(5)
+    time.sleep(5)
+```
 
 
 ### ข้อที่ 7: LED 7 หลอด
@@ -321,6 +333,7 @@ time.sleep(5)
 
 โค้ดตัวอย่าง
 
+```python
 from machine import Pin
 
 import time
@@ -333,32 +346,36 @@ leds = [Pin(p, Pin.OUT) for p in pins]
 
 while True:
 
-for led in leds:
+    for led in leds:
 
-led.on()
+        led.on()
 
-time.sleep(0.15)
+        time.sleep(0.15)
 
-led.off()
+        led.off()
+```
 
 
 ### ข้อที่ 8-10: ข้อเพิ่มเติม
 
 ข้อ 8: LED ไปกลับ (1-7-1)
 
+```python
 while True:
 
-for led in leds:
+    for led in leds:
 
-led.on(); time.sleep(0.15); led.off()
+        led.on(); time.sleep(0.15); led.off()
 
-for led in reversed(leds):
+    for led in reversed(leds):
 
-led.on(); time.sleep(0.15); led.off()
+        led.on(); time.sleep(0.15); led.off()
+```
 
 
 ข้อ 9: Relay ทำงานตามอุณหภูมิ
 
+```python
 sensor = dht.DHT22(Pin(4))
 
 relay = Pin(26, Pin.OUT)
@@ -366,19 +383,20 @@ relay = Pin(26, Pin.OUT)
 
 while True:
 
-sensor.measure()
+    sensor.measure()
 
-temp = sensor.temperature()
+    temp = sensor.temperature()
 
-if temp >= 35:
+    if temp >= 35:
 
-relay.value(0)  # ปิดเมื่ออุณหภูมิสูง
+        relay.value(0)  # ปิดเมื่ออุณหภูมิสูง
 
-else:
+    else:
 
-relay.value(1)  # เปิดเมื่ออุณหภูมิต่ำ
+        relay.value(1)  # เปิดเมื่ออุณหภูมิต่ำ
 
-time.sleep(2)
+    time.sleep(2)
+```
 
 
 สรุปใบงานที่ 7

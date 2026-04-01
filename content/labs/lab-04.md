@@ -61,45 +61,60 @@ EN-001-002 การโปรแกรมคอมพิวเตอร์
 
 ตัวอย่าง
 
+```python
 list.append(x)
+```
 
 เพิ่มสมาชิกท้าย
 
+```python
 fruits.append('mango')
 
 list.pop()
+```
 
 ลบและคืนสมาชิกสุดท้าย
 
+```python
 fruits.pop()
 
 list.insert(i, x)
+```
 
 แทรกสมาชิกที่ตำแหน่ง i
 
+```python
 fruits.insert(0, 'grape')
 
 list.remove(x)
+```
 
 ลบสมาชิกตามค่า
 
+```python
 fruits.remove('apple')
 
 list.sort()
+```
 
 เรียงลำดับ
 
+```python
 numbers.sort()
 
 len(list)
+```
 
 จำนวนสมาชิก
 
+```python
 len(fruits)
+```
 
 
 โค้ดตัวอย่าง
 
+```python
 # สร้าง list
 
 fruits = ['apple', 'banana', 'orange']
@@ -130,6 +145,7 @@ fruits.pop()           # ลบ 'mango'
 fruits.remove('apple') # ลบ 'apple'
 
 print(fruits)          # ['banana', 'orange']
+```
 
 
 ### ข้อที่ 2: ฟังก์ชันแนะนำตัว introduce()
@@ -141,16 +157,18 @@ print(fruits)          # ['banana', 'orange']
 
 โค้ดตัวอย่าง (lab04_02.py)
 
+```python
 def introduce():
 
-print('ฉันชื่อ สารายุทธ กนวิรัตน์')
+    print('ฉันชื่อ สารายุทธ กนวิรัตน์')
 
-print('อายุ 37 ปี')
+    print('อายุ 37 ปี')
 
-print('สีที่ชอบคือ น้ำเงิน')
+    print('สีที่ชอบคือ น้ำเงิน')
 
 
 introduce()  # เรียกใช้ฟังก์ชัน
+```
 
 
 ผลลัพธ์
@@ -171,13 +189,14 @@ introduce()  # เรียกใช้ฟังก์ชัน
 
 โค้ดตัวอย่าง (lab04_03.py)
 
+```python
 def introduce(name, age, color):
 
-print(f'ฉันชื่อ {name}')
+    print(f'ฉันชื่อ {name}')
 
-print(f'อายุ {age} ปี')
+    print(f'อายุ {age} ปี')
 
-print(f'สีที่ชอบคือ {color}')
+    print(f'สีที่ชอบคือ {color}')
 
 
 name = input('ชื่อ: ')
@@ -188,6 +207,7 @@ color = input('สีที่ชอบ: ')
 
 
 introduce(name, age, color)
+```
 
 
 ### ข้อที่ 4: ฟังก์ชันแปลงอุณหภูมิ
@@ -199,9 +219,10 @@ introduce(name, age, color)
 
 โค้ดตัวอย่าง (lab04_04.py)
 
+```python
 def cel_to_fah(c):
 
-return (c * 9/5) + 32
+    return (c * 9/5) + 32
 
 
 celsius = float(input('อุณหภูมิ Celsius: '))
@@ -209,6 +230,7 @@ celsius = float(input('อุณหภูมิ Celsius: '))
 f = cel_to_fah(celsius)
 
 print(f'{celsius}°C = {f:.2f}°F')
+```
 
 
 ### ข้อที่ 5: ฟังก์ชันค่าเฉลี่ย
@@ -220,9 +242,10 @@ print(f'{celsius}°C = {f:.2f}°F')
 
 โค้ดตัวอย่าง (lab04_05.py)
 
+```python
 def average(x, y, z):
 
-return (x + y + z) / 3
+    return (x + y + z) / 3
 
 
 a = float(input('ค่าที่ 1: '))
@@ -234,6 +257,7 @@ c = float(input('ค่าที่ 3: '))
 result = average(a, b, c)
 
 print(f'ค่าเฉลี่ย = {result:.2f}')
+```
 
 
 ### ข้อที่ 6: ฟังก์ชันตัดเกรด
@@ -245,27 +269,28 @@ print(f'ค่าเฉลี่ย = {result:.2f}')
 
 โค้ดตัวอย่าง (lab04_06.py)
 
+```python
 def grade(score):
 
-if score > 80:
+    if score > 80:
 
-return 'A'
+        return 'A'
 
-elif score > 70:
+    elif score > 70:
 
-return 'B'
+        return 'B'
 
-elif score > 60:
+    elif score > 60:
 
-return 'C'
+        return 'C'
 
-elif score > 50:
+    elif score > 50:
 
-return 'D'
+        return 'D'
 
-else:
+    else:
 
-return 'F'
+        return 'F'
 
 
 score = float(input('คะแนน: '))
@@ -273,6 +298,7 @@ score = float(input('คะแนน: '))
 g = grade(score)
 
 print(f'คะแนน {score} เกรด {g}')
+```
 
 
 ### ข้อที่ 7: สร้าง Module
@@ -284,38 +310,41 @@ print(f'คะแนน {score} เกรด {g}')
 
 my_module.py
 
+```python
 # my_module.py
 
 def introduce(name, age, color):
 
-print(f'ฉันชื่อ {name}, อายุ {age}, สีที่ชอบ {color}')
+    print(f'ฉันชื่อ {name}, อายุ {age}, สีที่ชอบ {color}')
 
 
 def cel_to_fah(c):
 
-return (c * 9/5) + 32
+    return (c * 9/5) + 32
 
 
 def average(x, y, z):
 
-return (x + y + z) / 3
+    return (x + y + z) / 3
 
 
 def grade(score):
 
-if score > 80: return 'A'
+    if score > 80: return 'A'
 
-elif score > 70: return 'B'
+    elif score > 70: return 'B'
 
-elif score > 60: return 'C'
+    elif score > 60: return 'C'
 
-elif score > 50: return 'D'
+    elif score > 50: return 'D'
 
-else: return 'F'
+    else: return 'F'
+```
 
 
 lab04_07.py (ไฟล์หลัก)
 
+```python
 import my_module
 
 
@@ -326,25 +355,28 @@ print(my_module.cel_to_fah(37))
 print(my_module.average(80, 90, 75))
 
 print(my_module.grade(85))
+```
 
 
 ### ข้อที่ 8-9: ฟังก์ชัน block() และ line()
 
 ข้อ 8: block() เรียก line()
 
+```python
 def line():
 
-print('#' * 10)
+    print('#' * 10)
 
 
 def block():
 
-for i in range(5):
+    for i in range(5):
 
-line()
+        line()
 
 
 block()
+```
 
 
 ผลลัพธ์
@@ -362,19 +394,21 @@ block()
 
 ข้อ 9: block(ch, nLine, nch)
 
+```python
 def line(ch, nch):
 
-print(ch * nch)
+    print(ch * nch)
 
 
 def block(ch, nLine, nch):
 
-for i in range(nLine):
+    for i in range(nLine):
 
-line(ch, nch)
+        line(ch, nch)
 
 
 block('*', 3, 15)  # * จำนวน 15 ตัว 3 แถว
+```
 
 
 สรุปใบงานที่ 4
@@ -395,19 +429,25 @@ append, pop, remove, sort
 
 Function ไม่มี params
 
+```python
 def function():
+```
 
 3
 
 Function มี params
 
+```python
 def function(a, b, c):
+```
 
 4
 
 Function return
 
+```python
 return value
+```
 
 5
 
@@ -425,7 +465,9 @@ Function ตรรกะ
 
 Module
 
+```python
 import my_module
+```
 
 8-9
 
