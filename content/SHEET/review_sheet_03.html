@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm;
+}
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 7.2pt;
+  line-height: 1.35;
+  color: #1a1a2e;
+  background: white;
+}
+
+/* ===== HEADER ===== */
+.sheet-header {
+  text-align: center;
+  margin-bottom: 4px;
+  border-bottom: 2px solid #1A3C5E;
+  padding-bottom: 3px;
+}
+.sheet-title {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #1A3C5E;
+  letter-spacing: 0.3px;
+}
+.sheet-sub {
+  font-size: 6.5pt;
+  color: #555;
+  margin-top: 1px;
+}
+
+/* ===== 2-COLUMN LAYOUT ===== */
+.columns {
+  display: flex;
+  gap: 5mm;
+  margin-top: 4px;
+}
+.col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ===== SECTION ===== */
+.section {
+  margin-bottom: 5px;
+}
+.section-header {
+  background: #2E6DA4;
+  color: white;
+  font-weight: 700;
+  font-size: 7.5pt;
+  padding: 2px 5px;
+  border-radius: 2px;
+  margin-bottom: 3px;
+}
+.section-body {
+  padding: 0 2px;
+}
+
+/* ===== MEANING ===== */
+.meaning {
+  font-size: 7pt;
+  color: #222;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+.meaning b { color: #1A3C5E; }
+.kw { font-family: 'Source Code Pro', monospace; font-size: 6.8pt; font-weight: 600; background: #e8f0f7; padding: 0 2px; border-radius: 1px; }
+
+/* ===== CODE BLOCK ===== */
+.code-block {
+  background: #F0F4F8;
+  border: 0.6px solid #A0BEDD;
+  border-radius: 2px;
+  padding: 3px 5px;
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 6.2pt;
+  line-height: 1.4;
+  margin-bottom: 3px;
+  white-space: pre;
+  overflow: hidden;
+}
+.code-block .comment { color: #5c7a5c; }
+.code-block .kw { background: none; color: #2E6DA4; font-weight: 600; }
+.code-block .out { color: #7a4f00; }
+
+/* ===== TABLES ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6.5pt;
+  margin-bottom: 3px;
+}
+th {
+  background: #D6E8F7;
+  color: #1A3C5E;
+  font-weight: 700;
+  padding: 2px 3px;
+  border: 0.5px solid #A0BEDD;
+  text-align: left;
+}
+td {
+  padding: 1.5px 3px;
+  border: 0.5px solid #A0BEDD;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #F5F9FD; }
+td code {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 6pt;
+  color: #2E6DA4;
+  font-weight: 600;
+}
+
+/* ===== LAB BOX ===== */
+.lab-box {
+  border: 1px solid #2E6DA4;
+  border-radius: 3px;
+  margin-top: 5px;
+}
+.lab-box .section-header {
+  border-radius: 2px 2px 0 0;
+  margin-bottom: 0;
+}
+.lab-table {
+  margin: 0;
+}
+.lab-table td { font-size: 6.3pt; }
+.lab-no { color: #E85D04; font-weight: 700; font-family: 'Source Code Pro', monospace; }
+
+/* ===== FOOTER ===== */
+.footer {
+  border-top: 0.8px solid #A0BEDD;
+  margin-top: 5px;
+  padding-top: 2px;
+  text-align: center;
+  font-size: 5.5pt;
+  color: #888;
+}
+
+/* ===== SIDE BY SIDE ===== */
+.row2 {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 3px;
+}
+.row2 > div { flex: 1; min-width: 0; }
+
+.note {
+  font-size: 6.2pt;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="sheet-header">
+  <div class="sheet-title">📋 Review Sheet 03 — การควบคุมการไหลของโปรแกรม (Program Flow Control)</div>
+  <div class="sheet-sub">EN-001-002 การโปรแกรมคอมพิวเตอร์ &nbsp;|&nbsp; ใบงานที่ 3 &nbsp;|&nbsp; สรุปจาก Slide 03 + หนังสือบทที่ 3</div>
+</div>
+
+<!-- 2 COLUMNS -->
+<div class="columns">
+
+<!-- ========= COLUMN 1 ========= -->
+<div class="col">
+
+  <!-- 1. Boolean -->
+  <div class="section">
+    <div class="section-header">1. บูลีน (Boolean)</div>
+    <div class="section-body">
+      <div class="meaning">
+        <b>ความหมาย:</b> ชนิดข้อมูลที่มีค่าได้เพียง 2 ค่า คือ <span class="kw">True</span> (จริง) และ <span class="kw">False</span> (เท็จ)
+        ใช้เป็นเงื่อนไขในการตัดสินใจของโปรแกรม
+      </div>
+      <div class="code-block"><span class="kw">x</span> = True
+<span class="kw">y</span> = False
+print(type(x))    <span class="comment"># &lt;class 'bool'&gt;</span>
+print(10 &gt; 5)     <span class="comment"># True</span>
+print(3 == 7)     <span class="comment"># False</span>
+print(not True)   <span class="comment"># False</span></div>
+    </div>
+  </div>
+
+  <!-- 2. Comparison Operators -->
+  <div class="section">
+    <div class="section-header">2. ตัวดำเนินการเปรียบเทียบ (Comparison Operators)</div>
+    <div class="section-body">
+      <div class="meaning"><b>ความหมาย:</b> ใช้เปรียบเทียบค่าสองค่า ผลลัพธ์เป็น <span class="kw">True</span> หรือ <span class="kw">False</span> เสมอ</div>
+      <table>
+        <tr><th>Op</th><th>ความหมาย</th><th>ตัวอย่าง</th><th>ผล</th></tr>
+        <tr><td><code>==</code></td><td>เท่ากับ</td><td><code>5 == 5</code></td><td>True</td></tr>
+        <tr><td><code>!=</code></td><td>ไม่เท่ากับ</td><td><code>2 != 3</code></td><td>True</td></tr>
+        <tr><td><code>&lt;</code></td><td>น้อยกว่า</td><td><code>3 &lt; 10</code></td><td>True</td></tr>
+        <tr><td><code>&gt;</code></td><td>มากกว่า</td><td><code>10 &gt; 5</code></td><td>True</td></tr>
+        <tr><td><code>&lt;=</code></td><td>น้อยกว่า/เท่ากับ</td><td><code>5 &lt;= 5</code></td><td>True</td></tr>
+        <tr><td><code>&gt;=</code></td><td>มากกว่า/เท่ากับ</td><td><code>10 &gt;= 10</code></td><td>True</td></tr>
+      </table>
+      <div class="note">⚠️ ใช้ <code>==</code> เปรียบเทียบ ไม่ใช่ <code>=</code> (ซึ่งใช้กำหนดค่า)</div>
+    </div>
+  </div>
+
+  <!-- 3. Boolean Operators -->
+  <div class="section">
+    <div class="section-header">3. ตัวดำเนินการตรรกศาสตร์ (Boolean Operators)</div>
+    <div class="section-body">
+      <table>
+        <tr><th>Op</th><th>ความหมาย</th><th>True เมื่อ...</th></tr>
+        <tr><td><code>and</code></td><td>และ</td><td>ทั้งสองเงื่อนไขเป็น True</td></tr>
+        <tr><td><code>or</code></td><td>หรือ</td><td>อย่างน้อยหนึ่งเงื่อนไขเป็น True</td></tr>
+        <tr><td><code>not</code></td><td>ไม่</td><td>กลับค่าความจริง (True→False)</td></tr>
+      </table>
+      <div class="code-block">age=20; job=True
+print(age &gt; 18 <span class="kw">and</span> job)     <span class="comment"># True (ทั้งคู่จริง)</span>
+has_pass=False; has_id=True
+print(has_pass <span class="kw">or</span> has_id)     <span class="comment"># True (มีอย่างน้อย 1)</span>
+sunny=False
+print(<span class="kw">not</span> sunny)               <span class="comment"># True (กลับค่า)</span></div>
+    </div>
+  </div>
+
+  <!-- 4. if -->
+  <div class="section">
+    <div class="section-header">4. คำสั่ง if (เงื่อนไขเดี่ยว)</div>
+    <div class="section-body">
+      <div class="meaning"><b>ความหมาย:</b> ทำงานเฉพาะเมื่อเงื่อนไขเป็น <span class="kw">True</span> ถ้าเป็น <span class="kw">False</span> จะข้ามทั้งหมด</div>
+      <div class="meaning"><b>รูปแบบ:</b> <span class="kw">if &lt;เงื่อนไข&gt;:</span> &nbsp;→ body เยื้อง 4 ช่องว่าง</div>
+      <div class="code-block">score = 90
+<span class="kw">if</span> score &gt;= 80:
+    print('เกรด A')  <span class="comment"># ทำงานเมื่อ score >= 80</span>
+print('จบโปรแกรม')   <span class="comment"># ทำงานเสมอ</span></div>
+    </div>
+  </div>
+
+  <!-- 5. if-else -->
+  <div class="section">
+    <div class="section-header">5. คำสั่ง if-else (สองทางเลือก)</div>
+    <div class="section-body">
+      <div class="meaning"><b>ความหมาย:</b> ถ้าเงื่อนไขจริง → ทำ if-block; ถ้าเท็จ → ทำ else-block (ต้องเลือกหนึ่งในสอง)</div>
+      <div class="code-block">age = 16
+<span class="kw">if</span> age &gt;= 18:
+    print('สมัครเลือกตั้งได้')
+<span class="kw">else</span>:
+    print('อายุไม่ถึง')  <span class="comment"># age=16 → แสดงข้อนี้</span></div>
+    </div>
+  </div>
+
+</div><!-- end col1 -->
+
+<!-- ========= COLUMN 2 ========= -->
+<div class="col">
+
+  <!-- 6. if-elif-else -->
+  <div class="section">
+    <div class="section-header">6. คำสั่ง if-elif-else (หลายเงื่อนไข)</div>
+    <div class="section-body">
+      <div class="meaning"><b>ความหมาย:</b> ตรวจสอบตามลำดับ — Python หยุดเมื่อพบเงื่อนไขแรกที่เป็น True ไม่ตรวจเงื่อนไขที่เหลือ</div>
+      <div class="code-block">score = 75
+<span class="kw">if</span> score &gt;= 80:
+    print('A')
+<span class="kw">elif</span> score &gt;= 70:
+    print('B')   <span class="comment"># ← ทำงาน (75 &gt;= 70)</span>
+<span class="kw">elif</span> score &gt;= 60:
+    print('C')
+<span class="kw">elif</span> score &gt;= 50:
+    print('D')
+<span class="kw">else</span>:
+    print('F')   <span class="comment"># ไม่ตรงกับข้อใดเลย</span></div>
+    </div>
+  </div>
+
+  <!-- 7. while -->
+  <div class="section">
+    <div class="section-header">7. while Loop (ไม่ทราบจำนวนรอบล่วงหน้า)</div>
+    <div class="section-body">
+      <div class="meaning"><b>ความหมาย:</b> วนซ้ำตราบใดที่เงื่อนไขยังเป็น <span class="kw">True</span> — ต้องมีการอัปเดตค่าเพื่อไม่ให้ลูปไม่สิ้นสุด</div>
+      <div class="code-block">n = 0
+<span class="kw">while</span> n &lt; 3:
+    print(n)    <span class="comment"># แสดง 0, 1, 2</span>
+    n += 1      <span class="comment"># อัปเดตค่า (สำคัญมาก!)</span>
+
+<span class="comment"># ตัวอย่าง: รับชื่อจนกว่าจะถูก</span>
+<span class="kw">while</span> True:
+    name = input('ชื่อ: ')
+    <span class="kw">if</span> name == 'exit':
+        <span class="kw">break</span>       <span class="comment"># หยุดลูปทันที</span>
+print('จบ')</div>
+    </div>
+  </div>
+
+  <!-- 8. break & continue -->
+  <div class="section">
+    <div class="section-header">8. break และ continue</div>
+    <div class="section-body">
+      <div class="row2">
+        <div>
+          <div class="meaning"><b>break</b> — หยุดลูปทั้งหมดทันที ออกจาก loop</div>
+          <div class="code-block"><span class="kw">while</span> True:
+    pw = input('รหัส: ')
+    <span class="kw">if</span> pw == '1234':
+        <span class="kw">break</span>   <span class="comment"># หยุดทันที</span>
+print('เข้าสู่ระบบ')</div>
+        </div>
+        <div>
+          <div class="meaning"><b>continue</b> — ข้ามรอบนี้ ไปเริ่มรอบถัดไป</div>
+          <div class="code-block"><span class="kw">for</span> i <span class="kw">in</span> range(5):
+    <span class="kw">if</span> i == 2:
+        <span class="kw">continue</span>  <span class="comment"># ข้าม i=2</span>
+    print(i)
+<span class="comment"># Output: 0 1 3 4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. for loop -->
+  <div class="section">
+    <div class="section-header">9. for Loop (ทราบจำนวนรอบ / วนตาม iterable)</div>
+    <div class="section-body">
+      <div class="meaning"><b>ความหมาย:</b> วนซ้ำตามลำดับค่าใน iterable (list, range, string ฯลฯ) ครบแล้วหยุดเองอัตโนมัติ</div>
+      <div class="code-block"><span class="kw">for</span> i <span class="kw">in</span> range(5):     <span class="comment"># i = 0,1,2,3,4</span>
+    print(i)
+
+<span class="comment"># สูตรคูณแม่ 2-3 (ตัวอย่างข้อ 4)</span>
+<span class="kw">for</span> m <span class="kw">in</span> range(2, 4):
+    <span class="kw">for</span> n <span class="kw">in</span> range(1, 6):
+        print(f'{m} x {n} = {m*n}')</div>
+    </div>
+  </div>
+
+  <!-- 10. range() -->
+  <div class="section">
+    <div class="section-header">10. ฟังก์ชัน range()</div>
+    <div class="section-body">
+      <table>
+        <tr><th>รูปแบบ</th><th>ความหมาย</th><th>ผลลัพธ์</th></tr>
+        <tr><td><code>range(stop)</code></td><td>0 ถึง stop-1</td><td><code>range(5) → 0,1,2,3,4</code></td></tr>
+        <tr><td><code>range(start, stop)</code></td><td>start ถึง stop-1</td><td><code>range(2,5) → 2,3,4</code></td></tr>
+        <tr><td><code>range(start, stop, step)</code></td><td>กำหนด step</td><td><code>range(1,10,2) → 1,3,5,7,9</code></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Lab Reference -->
+  <div class="lab-box">
+    <div class="section-header">📝 โจทย์ใบงานที่ 3 — ต้องใช้ความรู้ใด</div>
+    <table class="lab-table">
+      <tr>
+        <th style="width:12%">ข้อ</th>
+        <th>โจทย์</th>
+        <th style="width:30%">ความรู้ที่ใช้</th>
+      </tr>
+      <tr><td><span class="lab-no">1</span></td><td>Boolean operators (!=, &gt;, and, or)</td><td>Boolean, Comparison</td></tr>
+      <tr><td><span class="lab-no">2</span></td><td>เงื่อนไขตาม flowchart (name, age)</td><td>if-else</td></tr>
+      <tr><td><span class="lab-no">3</span></td><td>Login: username + password</td><td>if-elif-else</td></tr>
+      <tr><td><span class="lab-no">4</span></td><td>สูตรคูณแม่ 2–5 (5 บรรทัด/แม่)</td><td>for + range (nested)</td></tr>
+      <tr><td><span class="lab-no">5-6</span></td><td>สร้างรูปแบบ row × col</td><td>for + range (nested)</td></tr>
+      <tr><td><span class="lab-no">7</span></td><td>เกมทายตัวเลข 1–1,000 (11 ครั้ง)</td><td>while + random + break</td></tr>
+      <tr><td><span class="lab-no">8</span></td><td>รับเลขจนพิมพ์ 'e'/'exit' → หาค่าเฉลี่ย</td><td>while + continue + break</td></tr>
+      <tr><td><span class="lab-no">10</span></td><td>คะแนน → เกรด A/B/C/D/F</td><td>if-elif-else</td></tr>
+    </table>
+  </div>
+
+</div><!-- end col2 -->
+</div><!-- end columns -->
+
+<div class="footer">
+  EN-001-002 Computer Programming &nbsp;|&nbsp; บทที่ 3: Flow Control &nbsp;|&nbsp; ผศ.ดร. สรายุทธ กรวิรัตน์ &nbsp;|&nbsp; สาขาวิชาวิศวกรรมคอมพิวเตอร์ &nbsp;|&nbsp; ปีการศึกษา 2568
+</div>
+
+</body>
+</html>

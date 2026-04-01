@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Sheet - บทที่ 4 ฟังก์ชัน (Functions)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+@page {
+  size: A4;
+  margin: 7mm 8mm;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 6.5pt;
+  line-height: 1.25;
+  color: #1A1A2E;
+  background: white;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #1A3C5E;
+  border-bottom: 2px solid #2E6DA4;
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+.page-subtitle {
+  text-align: center;
+  font-size: 7pt;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.columns {
+  display: flex;
+  gap: 5px;
+}
+.col {
+  flex: 1;
+  min-width: 0;
+}
+
+.section {
+  margin-bottom: 3px;
+  border: 1px solid #D0DFF0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.section-header {
+  background: #2E6DA4;
+  color: white;
+  font-size: 7pt;
+  font-weight: 700;
+  padding: 1.5px 5px;
+  letter-spacing: 0.2px;
+}
+
+.section-body {
+  padding: 2px 4px;
+  background: white;
+}
+
+.desc {
+  color: #333;
+  margin-bottom: 1px;
+}
+
+.highlight {
+  color: #E85D04;
+  font-weight: 600;
+}
+
+pre, .code-block {
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 5.5pt;
+  background: #F0F4F8;
+  border-left: 2px solid #2E6DA4;
+  padding: 1.5px 3px;
+  margin: 1.5px 0;
+  border-radius: 2px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.25;
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6.5pt;
+  margin: 2px 0;
+}
+.mini-table th {
+  background: #2E6DA4;
+  color: white;
+  padding: 1.5px 3px;
+  text-align: left;
+  font-weight: 600;
+}
+.mini-table td {
+  padding: 1px 3px;
+  border-bottom: 1px solid #E0EAF4;
+}
+.mini-table tr:nth-child(even) td {
+  background: #F5F9FF;
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6.5pt;
+  margin: 2px 0;
+}
+.lab-table th {
+  background: #1A3C5E;
+  color: white;
+  padding: 1.5px 3px;
+  text-align: left;
+  font-weight: 700;
+}
+.lab-table td {
+  padding: 1px 3px;
+  border-bottom: 1px solid #D0DFF0;
+  vertical-align: top;
+}
+.lab-table tr:nth-child(even) td {
+  background: #F0F7FF;
+}
+
+.tag {
+  display: inline-block;
+  background: #E85D04;
+  color: white;
+  font-size: 5.5pt;
+  padding: 0px 3px;
+  border-radius: 2px;
+  font-weight: 600;
+  margin-right: 2px;
+}
+.tag-blue {
+  background: #2E6DA4;
+}
+
+.footer {
+  text-align: center;
+  font-size: 6pt;
+  color: #888;
+  border-top: 1px solid #ccc;
+  padding-top: 2px;
+  margin-top: 4px;
+}
+
+.row-two {
+  display: flex;
+  gap: 3px;
+}
+.row-two > div {
+  flex: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="page-title">📋 Review Sheet — บทที่ 4: ฟังก์ชัน (Functions)</div>
+<div class="page-subtitle">EN-001-002 การโปรแกรมคอมพิวเตอร์ | Sarayut Gonwirat</div>
+
+<div class="columns">
+
+<!-- ===== คอลัมน์ซ้าย ===== -->
+<div class="col">
+
+  <!-- 1. ฟังก์ชันคืออะไร -->
+  <div class="section">
+    <div class="section-header">1. ฟังก์ชัน (Function) คืออะไร?</div>
+    <div class="section-body">
+      <div class="desc">กลุ่มของโค้ดที่ทำงานเฉพาะเจาะจง เรียกใช้ซ้ำได้ <span class="highlight">(Building Block / Reusability)</span></div>
+      <div class="desc">เปรียบได้กับ f(x,y) = 3x - 2y + 5 → ส่งค่าเข้า (Input) → ได้ผลลัพธ์ (Output)</div>
+      <div class="desc"><span class="highlight">ประโยชน์:</span> ลดโค้ดซ้ำซ้อน | ดูแลรักษาง่าย | ทำงานเป็นทีมได้ | ยืดหยุ่น</div>
+    </div>
+  </div>
+
+  <!-- 2. การสร้างและเรียกใช้ -->
+  <div class="section">
+    <div class="section-header">2. การสร้างและเรียกใช้ฟังก์ชัน</div>
+    <div class="section-body">
+      <div class="desc"><span class="highlight">โครงสร้าง:</span></div>
+      <pre>def function_name(param1, param2):
+    # คำสั่งที่ต้องการ (Indentation 4 spaces)
+    return value   # ถ้ามี
+
+# เรียกใช้
+function_name(arg1, arg2)</pre>
+      <div class="desc"><span class="highlight">ตัวอย่างไม่มีพารามิเตอร์:</span></div>
+      <pre>def greet():
+    print("Hello, world!")
+
+greet()   # Output: Hello, world!</pre>
+    </div>
+  </div>
+
+  <!-- 3. การส่งค่า Parameters -->
+  <div class="section">
+    <div class="section-header">3. การส่งค่า (Parameters &amp; Arguments)</div>
+    <div class="section-body">
+      <div class="desc"><span class="highlight">1 ค่า:</span></div>
+      <pre>def greet_user(name):
+    print(f"Hello, {name}!")
+greet_user("Alice")   # → Hello, Alice!</pre>
+      <div class="desc"><span class="highlight">2 ค่า:</span></div>
+      <pre>def introduce(name, age, color):
+    print(f"Hi! I'm {name}, {age} yrs, {color}")</pre>
+      <div class="desc"><span class="highlight">หลายค่า (*args):</span></div>
+      <pre>def calc_sum(*numbers):
+    return sum(numbers)
+calc_sum(1,2,3,4,5)   # → 15</pre>
+    </div>
+  </div>
+
+  <!-- 4. Return Values -->
+  <div class="section">
+    <div class="section-header">4. การส่งค่ากลับ (Return Values)</div>
+    <div class="section-body">
+      <div class="desc"><span class="highlight">ส่งกลับ 1 ค่า:</span></div>
+      <pre>def cel_to_fah(c):
+    return (c * 9/5) + 32
+f = cel_to_fah(100)   # → 212.0</pre>
+      <div class="desc"><span class="highlight">ส่งกลับหลายค่า (tuple):</span></div>
+      <pre>def calculate_values(x, y):
+    return x + y, x * y
+
+s, p = calculate_values(3, 4)
+# s=7, p=12</pre>
+      <div class="desc"><span class="highlight">ตัวอย่างจากใบงาน:</span></div>
+      <pre>def average(x, y, z):
+    return (x + y + z) / 3
+
+def grade(score):
+    if score >= 80: return "A"
+    elif score >= 70: return "B"
+    elif score >= 60: return "C"
+    elif score >= 50: return "D"
+    else: return "F"</pre>
+    </div>
+  </div>
+
+  <!-- 5. Local / Global Variable -->
+  <div class="section">
+    <div class="section-header">5. Local &amp; Global Variable</div>
+    <div class="section-body">
+      <div class="row-two">
+        <div>
+          <div class="desc"><span class="highlight">Local Variable</span></div>
+          <div class="desc">ประกาศในฟังก์ชัน ใช้ได้แค่ในฟังก์ชันนั้น</div>
+        </div>
+        <div>
+          <div class="desc"><span class="highlight">Global Variable</span></div>
+          <div class="desc">ประกาศนอกฟังก์ชัน ใช้ได้ทุกที่</div>
+        </div>
+      </div>
+      <pre>TAX_RATE = 0.1   # Global
+
+def update_tax(rate):
+    global TAX_RATE  # ต้องระบุ global จึงแก้ได้
+    TAX_RATE = rate
+
+x = 5   # Local ใช้แค่ในฟังก์ชันนี้</pre>
+      <table class="mini-table">
+        <tr><th>ประเภท</th><th>ขอบเขต (Scope)</th><th>ต้องการ global?</th></tr>
+        <tr><td>Local</td><td>เฉพาะในฟังก์ชัน</td><td>ไม่</td></tr>
+        <tr><td>Global</td><td>ทั้งโปรแกรม</td><td>ใช่ (ถ้าจะแก้ไข)</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== คอลัมน์ขวา ===== -->
+<div class="col">
+
+  <!-- 6. Call Stack -->
+  <div class="section">
+    <div class="section-header">6. Call Stack การเรียกซ้อนฟังก์ชัน</div>
+    <div class="section-body">
+      <div class="desc">Python จัดการการเรียกฟังก์ชันเป็น Stack (LIFO) — เรียกซ้อนกันได้</div>
+      <pre>def block():
+    line()   # เรียก line ใน block
+
+def line():
+    print("#" * 10)
+
+block()
+# Call Stack: block → line → (จบ) → กลับ block</pre>
+      <div class="desc"><span class="highlight">ลำดับการทำงาน:</span> function_a → function_b → function_c → จบ c → จบ b → function_d → จบ a</div>
+    </div>
+  </div>
+
+  <!-- 7. List Operations (ใบงานข้อ 1) -->
+  <div class="section">
+    <div class="section-header">7. List Operations (ใบงานข้อ 1)</div>
+    <div class="section-body">
+      <table class="mini-table">
+        <tr><th>คำสั่ง</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr>
+        <tr><td><code>list.append(x)</code></td><td>เพิ่มท้าย</td><td><code>[1,2].append(3) → [1,2,3]</code></td></tr>
+        <tr><td><code>list.insert(i,x)</code></td><td>แทรกตำแหน่ง i</td><td><code>[1,3].insert(1,2) → [1,2,3]</code></td></tr>
+        <tr><td><code>list.extend(lst)</code></td><td>ต่อ list</td><td><code>[1].extend([2,3])</code></td></tr>
+        <tr><td><code>list.remove(x)</code></td><td>ลบค่า x แรก</td><td><code>[1,2,2].remove(2) → [1,2]</code></td></tr>
+        <tr><td><code>list.pop(i)</code></td><td>ลบตำแหน่ง i</td><td><code>[1,2,3].pop(0) → 1</code></td></tr>
+        <tr><td><code>list.index(x)</code></td><td>หาตำแหน่ง</td><td><code>[1,2,3].index(2) → 1</code></td></tr>
+        <tr><td><code>x in list</code></td><td>ค้นหา</td><td><code>2 in [1,2,3] → True</code></td></tr>
+        <tr><td><code>list[i]</code></td><td>Indexing</td><td><code>lst[-1]</code> = ตัวสุดท้าย</td></tr>
+        <tr><td><code>list.sort()</code></td><td>เรียงลำดับ</td><td><code>reverse=True</code> ลงมา</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8. Module / Import -->
+  <div class="section">
+    <div class="section-header">8. Module &amp; Import (ใบงานข้อ 7)</div>
+    <div class="section-body">
+      <div class="desc"><span class="highlight">สร้าง Module:</span> บันทึกฟังก์ชันในไฟล์ <code>my_module.py</code></div>
+      <pre># my_module.py
+def average(x, y, z):
+    return (x + y + z) / 3
+
+def grade(score):
+    ...
+
+# lab04_07.py — เรียกใช้ module
+import my_module
+result = my_module.average(80, 90, 70)
+
+# หรือ
+from my_module import average, grade
+r = average(80, 90, 70)</pre>
+      <div class="desc"><span class="highlight">Built-in Modules:</span></div>
+      <pre>import random
+x = random.randint(1, 10)
+random.choice([1, 2, 3])
+
+import math
+math.sqrt(16)   # → 4.0
+math.pi         # → 3.14159...</pre>
+    </div>
+  </div>
+
+  <!-- 9. ตัวอย่างฟังก์ชัน block / line (ข้อ 8-9) -->
+  <div class="section">
+    <div class="section-header">9. ฟังก์ชัน block/line (ใบงานข้อ 8-9)</div>
+    <div class="section-body">
+      <pre># ข้อ 8: block เรียก line
+def line():
+    print("#" * 10)
+
+def block():
+    for i in range(5):
+        line()
+
+# ข้อ 9: รับ input จำนวน ch, nch, nLine
+def line(ch, nch):
+    print(ch * nch)
+
+def block(ch, nLine, nch):
+    for i in range(nLine):
+        line(ch, nch)</pre>
+    </div>
+  </div>
+
+  <!-- 10. ตาราง Lab Exercises -->
+  <div class="section">
+    <div class="section-header">10. ตาราง Lab Exercises — ใบงานที่ 4</div>
+    <div class="section-body">
+      <table class="lab-table">
+        <tr>
+          <th style="width:20px">ข้อ</th>
+          <th>โจทย์</th>
+          <th>ความรู้ที่ต้องใช้</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>เติมโค้ด List (a–e)</td>
+          <td><span class="tag tag-blue">List</span> append, pop, index, in</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>สร้าง <code>introduce()</code></td>
+          <td><span class="tag tag-blue">def</span> ฟังก์ชันไม่มี param</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><code>introduce(name, age, color)</code></td>
+          <td><span class="tag tag-blue">param</span> รับ input + f-string</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><code>cel_to_fah(c)</code></td>
+          <td><span class="tag">return</span> สูตร (c×9/5)+32</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><code>average(x, y, z)</code></td>
+          <td><span class="tag">return</span> (x+y+z)/3</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><code>grade(score)</code></td>
+          <td><span class="tag">if/elif</span> + return</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>สร้าง <code>my_module.py</code></td>
+          <td><span class="tag tag-blue">module</span> import/from</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><code>block()</code> เรียก <code>line()</code></td>
+          <td><span class="tag tag-blue">call</span> ฟังก์ชันซ้อน</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><code>block(ch, nLine, nch)</code></td>
+          <td><span class="tag tag-blue">param</span> หลายค่า + loop</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><code>averageList(xs)</code></td>
+          <td><span class="tag">return</span> sum(xs)/len(xs)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">
+  EN-001-002 การโปรแกรมคอมพิวเตอร์ | บทที่ 4: ฟังก์ชัน (Functions) | ผศ.ดร. สรายุทธ กรวิรัตน์ | สาขาวิชาวิศวกรรมคอมพิวเตอร์ | ปีการศึกษา 2568
+</div>
+
+</body>
+</html>

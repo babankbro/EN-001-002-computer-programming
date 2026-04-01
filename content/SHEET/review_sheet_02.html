@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Sheet - บทที่ 2 ตัวแปรและชนิดข้อมูล</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+        @page {
+            size: A4;
+            margin: 8mm 10mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 7.2pt;
+            line-height: 1.3;
+            color: #333;
+            background: white;
+        }
+
+        .container {
+            display: flex;
+            gap: 8px;
+            height: calc(297mm - 16mm);
+        }
+
+        .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            background: #2E6DA4;
+            color: white;
+            padding: 4px 6px;
+            margin-bottom: 6px;
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 11pt;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 6.5pt;
+            margin: 2px 0 0 0;
+            opacity: 0.95;
+        }
+
+        .section {
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+
+        .section h3 {
+            background: #1A3C5E;
+            color: white;
+            padding: 2px 4px;
+            font-size: 7.5pt;
+            font-weight: 700;
+            margin: 0 0 3px 0;
+            border-left: 3px solid #E85D04;
+        }
+
+        .content {
+            padding: 0 4px;
+            font-size: 6.8pt;
+            line-height: 1.35;
+        }
+
+        .content p {
+            margin: 2px 0;
+        }
+
+        .code-block {
+            background: #F0F4F8;
+            border-left: 2px solid #E85D04;
+            padding: 3px 4px;
+            margin: 2px 0;
+            font-family: 'Source Code Pro', 'Courier New', monospace;
+            font-size: 6pt;
+            overflow-x: auto;
+            border-radius: 2px;
+        }
+
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2px 0;
+            font-size: 6.5pt;
+        }
+
+        .example-table td, .example-table th {
+            border: 0.5px solid #999;
+            padding: 2px 3px;
+            text-align: left;
+        }
+
+        .example-table th {
+            background: #E8F0F7;
+            font-weight: 700;
+        }
+
+        .example-table tr:nth-child(even) {
+            background: #F9FBFD;
+        }
+
+        .highlight {
+            background: #FFF3CD;
+            padding: 1px 2px;
+            border-radius: 2px;
+        }
+
+        .tip {
+            background: #E8F5E9;
+            border-left: 2px solid #4CAF50;
+            padding: 2px 3px;
+            margin: 2px 0;
+            font-size: 6.5pt;
+        }
+
+        footer {
+            font-size: 6pt;
+            color: #666;
+            margin-top: auto;
+            padding-top: 4px;
+            border-top: 0.5px solid #ddd;
+            text-align: center;
+        }
+
+        .lab-table {
+            background: #F9FBFD;
+            border: 1px solid #ccc;
+            margin: 3px 0;
+            font-size: 6pt;
+            border-radius: 2px;
+        }
+
+        .lab-table h4 {
+            background: #E85D04;
+            color: white;
+            padding: 2px 4px;
+            margin: 0;
+            font-size: 6.5pt;
+        }
+
+        .lab-content {
+            padding: 3px;
+        }
+
+        .exercise {
+            margin: 2px 0;
+            padding-left: 12px;
+        }
+
+        .exercise::before {
+            content: "●";
+            position: absolute;
+            margin-left: -8px;
+            color: #E85D04;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- คอลัมน์ซ้าย -->
+        <div class="column">
+            <header>
+                <h1>บทที่ 2: ตัวแปรและชนิดข้อมูล</h1>
+                <p>Variable, Type, Memory & Basic Math</p>
+            </header>
+
+            <!-- 1. ตัวแปร (Variable) -->
+            <div class="section">
+                <h3>1. ตัวแปร (Variable)</h3>
+                <div class="content">
+                    <p>ตัวแปร = ชื่อที่ใช้เก็บค่าข้อมูลไว้ในหน่วยความจำ</p>
+                    <p><strong>Assignment:</strong> ใช้ = ไม่ใช่การเปรียบเทียบ</p>
+                    <div class="code-block">Teacher = "Mr. Sarayut"</div>
+                    <div class="tip">⚠️ ชื่อตัวแปรต้องสมาชิกตัวอักษร/ตัวเลข ห้ามขึ้นต้นด้วยตัวเลข</div>
+                </div>
+            </div>
+
+            <!-- 2. ชนิดข้อมูล (Data Types) -->
+            <div class="section">
+                <h3>2. ชนิดข้อมูล (Data Types)</h3>
+                <div class="content">
+                    <table class="example-table">
+                        <tr>
+                            <th>ชนิด</th>
+                            <th>คำอธิบาย</th>
+                            <th>ตัวอย่าง</th>
+                        </tr>
+                        <tr>
+                            <td>int</td>
+                            <td>จำนวนเต็ม</td>
+                            <td>5, -10</td>
+                        </tr>
+                        <tr>
+                            <td>float</td>
+                            <td>ทศนิยม</td>
+                            <td>5.5, 2.14</td>
+                        </tr>
+                        <tr>
+                            <td>str</td>
+                            <td>ข้อความ</td>
+                            <td>'hello', "5"</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. ตรวจสอบชนิดข้อมูล -->
+            <div class="section">
+                <h3>3. ตรวจสอบชนิดข้อมูล</h3>
+                <div class="content">
+                    <div class="code-block">type(5)        → &lt;class 'int'&gt;<br>
+type(5.0)      → &lt;class 'float'&gt;<br>
+type("5")      → &lt;class 'str'&gt;</div>
+                </div>
+            </div>
+
+            <!-- 4. ข้อความ (String) -->
+            <div class="section">
+                <h3>4. ข้อความ (String)</h3>
+                <div class="content">
+                    <p>เกิดจากการเรียงประกอบอักษร ใช้เครื่องหมาย ' หรือ "</p>
+                    <table class="example-table">
+                        <tr>
+                            <th>ฟังก์ชัน</th>
+                            <th>คำอธิบาย</th>
+                        </tr>
+                        <tr>
+                            <td>.upper()</td>
+                            <td>ตัวใหญ่ทั้งหมด</td>
+                        </tr>
+                        <tr>
+                            <td>.lower()</td>
+                            <td>ตัวเล็กทั้งหมด</td>
+                        </tr>
+                        <tr>
+                            <td>.title()</td>
+                            <td>อักษรแรกใหญ่</td>
+                        </tr>
+                        <tr>
+                            <td>.strip()</td>
+                            <td>ลบช่องว่าง</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 5. String Format -->
+            <div class="section">
+                <h3>5. String Format (จัดรูปแบบ)</h3>
+                <div class="content">
+                    <p><strong>f-string:</strong> ใช้ f"" เพื่อแทรกค่าตัวแปร</p>
+                    <div class="code-block">name = "John"<br>
+age = 20<br>
+print(f"ชื่อ {name} อายุ {age}")</div>
+                    <p><strong>ตัวพิเศษ:</strong> \n = บรรทัดใหม่, \t = Tab</p>
+                </div>
+            </div>
+
+            <!-- 6. ลำดับการคำนวณ -->
+            <div class="section">
+                <h3>6. ลำดับการคำนวณ (Order of Operation)</h3>
+                <div class="content">
+                    <p><strong>ลำดับ PEMDAS:</strong></p>
+                    <p>1. วงเล็บ ( )<br>2. เลขยกกำลัง **<br>3. * / (คูณ/หาร)<br>4. + - (บวก/ลบ)</p>
+                    <div class="code-block">4 + 3 / 2 = 5.5<br>
+(4 + 3) / 2 = 3.5</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- คอลัมน์ขวา -->
+        <div class="column">
+            <!-- 7. ตัวดำเนินการทางคณิต -->
+            <div class="section">
+                <h3>7. ตัวดำเนินการทางคณิต</h3>
+                <div class="content">
+                    <table class="example-table">
+                        <tr>
+                            <th>ตัวดำเนินการ</th>
+                            <th>ความหมาย</th>
+                            <th>ตัวอย่าง</th>
+                        </tr>
+                        <tr>
+                            <td>+</td>
+                            <td>บวก</td>
+                            <td>3 + 2 = 5</td>
+                        </tr>
+                        <tr>
+                            <td>-</td>
+                            <td>ลบ</td>
+                            <td>5 - 2 = 3</td>
+                        </tr>
+                        <tr>
+                            <td>*</td>
+                            <td>คูณ</td>
+                            <td>3 * 2 = 6</td>
+                        </tr>
+                        <tr>
+                            <td>/</td>
+                            <td>หาร</td>
+                            <td>6 / 2 = 3.0</td>
+                        </tr>
+                        <tr>
+                            <td>//</td>
+                            <td>หารเอาจำนวนเต็ม</td>
+                            <td>7 // 2 = 3</td>
+                        </tr>
+                        <tr>
+                            <td>%</td>
+                            <td>หารเอาเศษ (modulus)</td>
+                            <td>7 % 4 = 3</td>
+                        </tr>
+                        <tr>
+                            <td>**</td>
+                            <td>เลขยกกำลัง</td>
+                            <td>3 ** 2 = 9</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 8. การเปลี่ยนชนิดข้อมูล -->
+            <div class="section">
+                <h3>8. การเปลี่ยนชนิดข้อมูล (Type Conversion)</h3>
+                <div class="content">
+                    <div class="code-block">int("5") → 5<br>
+float("3.14") → 3.14<br>
+str(100) → "100"<br>
+int(5.9) → 5 (ตัดทศนิยม)</div>
+                    <div class="tip">⚠️ input() รับค่าเป็น string เสมอ ต้องแปลงชนิด</div>
+                </div>
+            </div>
+
+            <!-- 9. รับข้อมูลจากผู้ใช้ -->
+            <div class="section">
+                <h3>9. รับข้อมูล (input)</h3>
+                <div class="content">
+                    <p>ใช้ input() เพื่อรับข้อมูลจากแป้นพิมพ์</p>
+                    <div class="code-block">name = input("ชื่อ: ")<br>
+age = int(input("อายุ: "))</div>
+                    <div class="tip">ข้อสำคัญ: input() คืนค่า string เสมอ</div>
+                </div>
+            </div>
+
+            <!-- 10. การคำนวณเพิ่มเติม -->
+            <div class="section">
+                <h3>10. ตัวดำเนินการเพิ่มเติม</h3>
+                <div class="content">
+                    <table class="example-table">
+                        <tr>
+                            <th>ตัวดำเนินการ</th>
+                            <th>ความหมาย</th>
+                        </tr>
+                        <tr>
+                            <td>x += 1</td>
+                            <td>x = x + 1</td>
+                        </tr>
+                        <tr>
+                            <td>x -= 1</td>
+                            <td>x = x - 1</td>
+                        </tr>
+                        <tr>
+                            <td>x *= 2</td>
+                            <td>x = x * 2</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ตาราง Exercise -->
+            <div class="lab-table">
+                <h4>📋 ใบงาน ข้อ 1-6 (หลัก)</h4>
+                <div class="lab-content">
+                    <div class="exercise"><strong>ข้อ 1:</strong> ประเภทข้อมูล (int/float/str) - type()</div>
+                    <div class="exercise"><strong>ข้อ 2:</strong> การคำนวณ (+,-,*,/,**,%)</div>
+                    <div class="exercise"><strong>ข้อ 3:</strong> String format - จัดรูปแบบข้อความ</div>
+                    <div class="exercise"><strong>ข้อ 4:</strong> แปลง °C ↔ °F</div>
+                    <div class="exercise"><strong>ข้อ 5:</strong> input() - รับข้อมูล 5 ตัวแปร</div>
+                    <div class="exercise"><strong>ข้อ 6:</strong> หาค่าเฉลี่ย 3 จำนวน</div>
+                </div>
+            </div>
+
+            <!-- Quick Reference -->
+            <div class="section" style="margin-top: auto;">
+                <h3>⚡ Quick Reference</h3>
+                <div class="content">
+                    <p><span class="highlight">print()</span> แสดงผล</p>
+                    <p><span class="highlight">type()</span> ตรวจสอบชนิด</p>
+                    <p><span class="highlight">input()</span> รับข้อมูล (string)</p>
+                    <p><span class="highlight">int()/float()/str()</span> แปลงชนิด</p>
+                </div>
+            </div>
+
+            <footer>
+                ที่มา: Slide 02 + Lab 02 | Computer Programming | EN-001-002 | ผศ.ดร. สรายุทธ กรวิรัตน์ | สาขาวิชาวิศวกรรมคอมพิวเตอร์ | ปีการศึกษา 2568
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

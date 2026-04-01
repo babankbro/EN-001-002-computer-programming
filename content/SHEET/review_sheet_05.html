@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Review Sheet — บทที่ 5: Top-Down Design</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+@page { size: A4; margin: 7mm 8mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 6.5pt;
+  line-height: 1.25;
+  color: #1A1A2E;
+  background: white;
+}
+.page-title {
+  text-align: center;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #1A3C5E;
+  border-bottom: 2px solid #2E6DA4;
+  padding-bottom: 2px;
+  margin-bottom: 3px;
+}
+.page-subtitle {
+  text-align: center;
+  font-size: 6.5pt;
+  color: #555;
+  margin-bottom: 4px;
+}
+.columns { display: flex; gap: 5px; }
+.col { flex: 1; min-width: 0; }
+
+.section {
+  margin-bottom: 3px;
+  border: 1px solid #D0DFF0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.section-header {
+  background: #2E6DA4;
+  color: white;
+  font-size: 7pt;
+  font-weight: 700;
+  padding: 1.5px 5px;
+}
+.section-body { padding: 2px 4px; background: white; }
+
+.desc { color: #333; margin-bottom: 1px; }
+.highlight { color: #E85D04; font-weight: 600; }
+
+pre, .code-block {
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 5.5pt;
+  background: #F0F4F8;
+  border-left: 2px solid #2E6DA4;
+  padding: 1.5px 3px;
+  margin: 1.5px 0;
+  border-radius: 2px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.25;
+}
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6pt;
+  margin: 1.5px 0;
+}
+.mini-table th {
+  background: #2E6DA4;
+  color: white;
+  padding: 1.5px 3px;
+  text-align: left;
+  font-weight: 600;
+}
+.mini-table td {
+  padding: 1px 3px;
+  border-bottom: 1px solid #E0EAF4;
+  vertical-align: top;
+}
+.mini-table tr:nth-child(even) td { background: #F5F9FF; }
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6pt;
+  margin: 1.5px 0;
+}
+.lab-table th {
+  background: #1A3C5E;
+  color: white;
+  padding: 1.5px 3px;
+  text-align: left;
+  font-weight: 700;
+}
+.lab-table td {
+  padding: 1px 3px;
+  border-bottom: 1px solid #D0DFF0;
+  vertical-align: top;
+}
+.lab-table tr:nth-child(even) td { background: #F0F7FF; }
+
+.tag {
+  display: inline-block;
+  background: #E85D04;
+  color: white;
+  font-size: 5.5pt;
+  padding: 0px 3px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.tag-blue { background: #2E6DA4; }
+.tag-green { background: #2E7D32; }
+
+.row-two { display: flex; gap: 3px; }
+.row-two > div { flex: 1; }
+
+.step-box {
+  background: #EEF4FB;
+  border-left: 2px solid #E85D04;
+  padding: 1.5px 4px;
+  margin: 1.5px 0;
+  font-size: 6pt;
+  border-radius: 2px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 5.5pt;
+  color: #888;
+  border-top: 1px solid #ccc;
+  padding-top: 2px;
+  margin-top: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="page-title">📋 Review Sheet — บทที่ 5: Top-Down Design &amp; Dictionary</div>
+<div class="page-subtitle">EN-001-002 การโปรแกรมคอมพิวเตอร์ | Sarayut Gonwirat</div>
+
+<div class="columns">
+<!-- ===== คอลัมน์ซ้าย ===== -->
+<div class="col">
+
+  <!-- 1. Dictionary คืออะไร -->
+  <div class="section">
+    <div class="section-header">1. Dictionary คืออะไร?</div>
+    <div class="section-body">
+      <div class="desc">เก็บข้อมูลแบบ <span class="highlight">Key–Value Pair</span> เข้าถึงด้วย Key ไม่ใช่ index</div>
+      <div class="desc"><span class="highlight">คุณสมบัติ:</span> Key ไม่ซ้ำ | Value ซ้ำได้ | Mutable (แก้ไขได้) | เข้าถึงเร็ว</div>
+      <pre>person = {"name": "Alice", "age": 25, "city": "BKK"}
+# หรือสร้างด้วย dict()
+person = dict(name="Alice", age=25)
+empty = {}   # ดิกชันนารีว่าง</pre>
+    </div>
+  </div>
+
+  <!-- 2. การเข้าถึงและ Iterate -->
+  <div class="section">
+    <div class="section-header">2. การเข้าถึงและวนข้อมูล (Access &amp; Iterate)</div>
+    <div class="section-body">
+      <pre>d = {"name":"Alice", "age":25}
+print(d["name"])        # → Alice
+print(d.get("age"))     # → 25 (ปลอดภัยกว่า)
+
+# Iterate keys/values
+for k in d:             # วน key
+    print(k, d[k])
+
+for k, v in d.items():  # วน key+value
+    print(k, "=", v)
+
+print(d.keys())   # → dict_keys(['name','age'])
+print(d.values()) # → dict_values(['Alice',25])</pre>
+    </div>
+  </div>
+
+  <!-- 3. เพิ่ม แก้ไข ลบ -->
+  <div class="section">
+    <div class="section-header">3. เพิ่ม / แก้ไข / ลบข้อมูล</div>
+    <div class="section-body">
+      <pre>d = {"name":"Alice", "age":25}
+d["city"] = "BKK"   # เพิ่ม key ใหม่
+d["age"]  = 26      # แก้ไข value
+
+d.pop("city")       # ลบด้วย key → คืนค่า
+del d["age"]        # ลบด้วย del
+d.clear()           # ลบทั้งหมด → {}
+
+# ตรวจสอบ key
+"name" in d         # → True/False</pre>
+      <table class="mini-table">
+        <tr><th>คำสั่ง</th><th>หน้าที่</th><th>ผลลัพธ์</th></tr>
+        <tr><td><code>d[key]</code></td><td>เข้าถึง value</td><td>value / KeyError</td></tr>
+        <tr><td><code>d.get(key)</code></td><td>เข้าถึงปลอดภัย</td><td>value / None</td></tr>
+        <tr><td><code>d.pop(key)</code></td><td>ลบ+คืนค่า</td><td>value ที่ถูกลบ</td></tr>
+        <tr><td><code>d.items()</code></td><td>คู่ key-value ทั้งหมด</td><td>dict_items</td></tr>
+        <tr><td><code>d.keys()</code></td><td>ทุก key</td><td>dict_keys</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. List of List (Table) -->
+  <div class="section">
+    <div class="section-header">4. List of List (Table / 2D)</div>
+    <div class="section-body">
+      <div class="desc"><span class="highlight">สร้าง Table:</span> list ซ้อน list ใช้แทนตาราง</div>
+      <pre># เก็บเป็น row (แต่ละคน)
+table = [
+    ["Alice", 90, 85, 78],
+    ["Bob",   70, 88, 92],
+]
+print(table[0][1])     # → 90 (row 0, col 1)
+
+# วนอ่านทุกแถว
+for row in table:
+    for val in row:
+        print(val, end=" ")
+    print()</pre>
+    </div>
+  </div>
+
+  <!-- 5. Top-Down Design คืออะไร -->
+  <div class="section">
+    <div class="section-header">5. Top-Down Design คืออะไร?</div>
+    <div class="section-body">
+      <div class="desc">แบ่งปัญหาใหญ่ → ส่วนย่อย (Decomposition) เขียนฟังก์ชันแยกกัน แล้วประกอบ</div>
+      <div class="step-box">
+        <strong>ขั้นตอน:</strong> ① ระบุปัญหา → ② แบ่งงานย่อย (ฟังก์ชัน) → ③ เขียนแต่ละฟังก์ชัน → ④ รวมเป็น main
+      </div>
+      <div class="desc"><span class="highlight">หลักการ 3 โครงสร้าง:</span></div>
+      <table class="mini-table">
+        <tr><th>โครงสร้าง</th><th>ความหมาย</th><th>Python</th></tr>
+        <tr><td>Sequence</td><td>ทำตามลำดับ</td><td>บรรทัดต่อบรรทัด</td></tr>
+        <tr><td>Selection</td><td>ตัดสินใจ</td><td><code>if / elif / else</code></td></tr>
+        <tr><td>Iteration</td><td>วนซ้ำ</td><td><code>for / while</code></td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== คอลัมน์ขวา ===== -->
+<div class="col">
+
+  <!-- 6. ตัวอย่าง Top-Down: ต้นไม้ -->
+  <div class="section">
+    <div class="section-header">6. ตัวอย่าง Top-Down: วาดต้นไม้ (ใบงานข้อ 2–7)</div>
+    <div class="section-body">
+      <div class="desc"><span class="highlight">โครงสร้างฟังก์ชัน (Decomposition):</span></div>
+      <div class="step-box">
+        tree() → top_leaf() + middle_leaf() + bottom_leaf() + base()<br>
+        top_leaf() / bottom_leaf() → line_base(nspace, ncol)
+      </div>
+      <pre># ฟังก์ชันพื้นฐาน (ข้อ 3)
+def line_base(nspace, ncol):
+    print(" " * nspace + "#" * ncol)
+
+# สามเหลี่ยม 3 บรรทัด (ข้อ 4)
+def top_leaf():
+    line_base(2, 1)   #   #
+    line_base(1, 3)   #  ###
+    line_base(0, 5)   # #####
+
+# ฐาน (ข้อ 5)
+def base():
+    line_base(1, 3)   #  ###
+
+# ต้นไม้สมบูรณ์ (ข้อ 7)
+def tree():
+    top_leaf()
+    middle_leaf()
+    bottom_leaf()
+    base()</pre>
+    </div>
+  </div>
+
+  <!-- 7. Tic-Tac-Toe (ข้อ 8-10) -->
+  <div class="section">
+    <div class="section-header">7. Tic-Tac-Toe โครงสร้าง (ใบงานข้อ 8–10)</div>
+    <div class="section-body">
+      <pre># board เป็น List of List 3x3
+board = [[" "," "," "],
+         [" "," "," "],
+         [" "," "," "]]
+
+# ข้อ 8: แสดง board
+def o_x_display(board, isConvert):
+    for row in board:
+        print("|".join(row))
+        print("-" * 5)
+
+# ข้อ 9: เช็คชนะ (row/col/diagonal)
+def check_win(board):
+    for i in range(3):
+        if board[i][0]==board[i][1]==board[i][2]!=" ":
+            return True   # row
+        if board[0][i]==board[1][i]==board[2][i]!=" ":
+            return True   # col
+    # diagonal
+    if board[0][0]==board[1][1]==board[2][2]!=" ":
+        return True
+    return False
+
+# ข้อ 10: game loop
+import random
+def random_start():
+    return random.choice(["x","o"])
+# while True → play_board → check_win → break</pre>
+    </div>
+  </div>
+
+  <!-- 8. ตาราง Lab -->
+  <div class="section">
+    <div class="section-header">8. ตาราง Lab Exercises — ใบงานที่ 5</div>
+    <div class="section-body">
+      <table class="lab-table">
+        <tr>
+          <th style="width:18px">ข้อ</th>
+          <th>โจทย์</th>
+          <th>ความรู้ที่ต้องใช้</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>เติมโค้ด Dictionary (a–e)</td>
+          <td><span class="tag tag-blue">dict</span> สร้าง/เข้าถึง/แก้/ลบ/in</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>โครงร่าง <code>tree()</code></td>
+          <td><span class="tag tag-blue">Top-Down</span> decompose</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><code>line_base(nspace, ncol)</code></td>
+          <td><span class="tag tag-blue">def</span> print + string *</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><code>top_leaf()</code> สามเหลี่ยม 3 แถว</td>
+          <td><span class="tag tag-green">call</span> line_base ซ้ำ</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><code>base()</code> + แก้ไข tree()</td>
+          <td><span class="tag tag-green">call</span> top_leaf + base</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><code>middle_leaf()</code> + <code>bottom_leaf()</code></td>
+          <td><span class="tag tag-green">call</span> line_base + loop</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>ต้นไม้สมบูรณ์</td>
+          <td><span class="tag tag-green">call</span> รวมทุกฟังก์ชัน</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><code>o_x_display(board, isConvert)</code></td>
+          <td><span class="tag tag-blue">list</span> List of List + loop</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><code>check_win(board)</code> → True/False</td>
+          <td><span class="tag">if</span> row/col/diagonal check</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>เกม OX สมบูรณ์ (import lab5_8, lab5_9)</td>
+          <td><span class="tag tag-blue">module</span> while + random</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">
+  EN-001-002 การโปรแกรมคอมพิวเตอร์ | บทที่ 5: Top-Down Design &amp; Dictionary | ผศ.ดร. สรายุทธ กรวิรัตน์ | สาขาวิชาวิศวกรรมคอมพิวเตอร์ | ปีการศึกษา 2568
+</div>
+
+</body>
+</html>

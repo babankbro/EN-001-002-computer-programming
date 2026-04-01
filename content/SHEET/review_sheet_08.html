@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Review Sheet 08 - Class and Objects</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 7mm 8mm; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 6.8pt;
+  line-height: 1.3;
+  color: #1a1a1a;
+  background: white;
+}
+
+.page { width: 100%; height: 277mm; overflow: hidden; }
+
+.sheet-header {
+  background: linear-gradient(135deg, #1A3C5E 0%, #2E6DA4 100%);
+  color: white;
+  padding: 3px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 3px;
+  margin-bottom: 3px;
+}
+.sheet-header .title { font-size: 10pt; font-weight: 700; }
+.sheet-header .sub { font-size: 6pt; opacity: 0.9; }
+
+.columns { display: flex; gap: 4px; height: calc(100% - 21px); }
+.col { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.section { border: 1px solid #d0dce8; border-radius: 3px; overflow: hidden; }
+.section-header {
+  color: white; font-size: 6.8pt; font-weight: 700;
+  padding: 2px 5px; display: flex; align-items: center; gap: 3px;
+  background: #2E6DA4;
+}
+.bg-green  { background: #2a7a4a !important; }
+.bg-purple { background: #6a3aaa !important; }
+.bg-orange { background: #c0510a !important; }
+.bg-teal   { background: #1a7a7a !important; }
+
+.section-body { padding: 2px 4px; background: #f8fbff; }
+
+.code-block {
+  background: #F0F4F8; border: 1px solid #c8d8e8; border-radius: 2px;
+  padding: 2px 4px;
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 5.8pt; line-height: 1.35; margin: 2px 0; white-space: pre; color: #1a1a2e;
+}
+code {
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 5.8pt; background: #e8f0f8; padding: 0 2px; border-radius: 2px; color: #1a3c5e;
+}
+.cm { color: #5a8a5a; font-style: italic; }
+.kw { color: #0055bb; font-weight: 600; }
+.st { color: #b8600a; }
+.nm { color: #7a3f9c; }
+.fn { color: #1a6a4a; font-weight: 600; }
+.sp { color: #cc4400; font-weight: 600; } /* special method */
+
+.note { font-size: 5.8pt; color: #555; font-style: italic; margin-top: 1px; }
+.accent { color: #E85D04; font-weight: 700; }
+.blue   { color: #2E6DA4; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; font-size: 6.2pt; margin: 2px 0; }
+th { background: #2E6DA4; color: white; padding: 1px 3px; font-weight: 600; text-align: left; }
+th.g { background: #2a7a4a; }
+th.o { background: #c0510a; }
+th.p { background: #6a3aaa; }
+td { padding: 1px 3px; border-bottom: 1px solid #dce8f0; vertical-align: top; }
+tr:nth-child(even) td { background: #f0f6fc; }
+.lab-table th { background: #E85D04; }
+
+.flex-row { display: flex; gap: 3px; }
+.flex-row > * { flex: 1; }
+
+.def-row { display: flex; gap: 2px; margin: 1px 0; align-items: baseline; }
+.def-key { font-weight: 700; color: #1A3C5E; min-width: 60px; font-size: 6.2pt; }
+.def-val { font-size: 6.2pt; color: #333; flex: 1; }
+
+.footer {
+  text-align: center; font-size: 5.5pt; color: #888;
+  padding-top: 2px; border-top: 1px solid #ddd; margin-top: 2px;
+}
+
+.badge {
+  display: inline-block; background: #2E6DA4; color: white;
+  font-size: 5pt; padding: 0 3px; border-radius: 2px; margin-right: 2px; vertical-align: middle;
+}
+.badge.g { background: #2a7a4a; }
+.badge.p { background: #6a3aaa; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="sheet-header">
+    <div>
+      <div class="title">🏗️ Review Sheet ใบงานที่ 8 — Class and Objects (OOP)</div>
+      <div class="sub">Computer Programming · Dictionary, Class, __init__, __str__, Inheritance, Polymorphism</div>
+    </div>
+    <div style="text-align:right;font-size:5.8pt;opacity:0.85;">Slide: 08 Class and Objects<br>Lab: ใบงานที่ 08 (ข้อ 1–10)</div>
+  </div>
+
+  <div class="columns">
+
+    <!-- ===== LEFT COLUMN ===== -->
+    <div class="col">
+
+      <!-- 1. Dictionary / JSON -->
+      <div class="section">
+        <div class="section-header bg-teal"><span>📦</span> 1. Dictionary / JSON — Key-Value</div>
+        <div class="section-body">
+          <div class="flex-row">
+            <div class="code-block"><span class="cm"># สร้าง dict</span>
+ball = {<span class="st">'color'</span>: <span class="st">'red'</span>,
+        <span class="st">'size'</span>: <span class="nm">10</span>,
+        <span class="st">'weight'</span>: <span class="nm">20</span>}
+
+ball[<span class="st">'color'</span>]   <span class="cm"># → 'red'</span>
+ball[<span class="st">'size'</span>] = <span class="nm">15</span> <span class="cm"># แก้ค่า</span></div>
+            <div>
+              <div class="def-row"><span class="def-key">Key</span><span class="def-val">ชื่อของข้อมูล เช่น <code>'color'</code></span></div>
+              <div class="def-row"><span class="def-key">Value</span><span class="def-val">ค่าที่เก็บ เช่น <code>'red'</code></span></div>
+              <div class="def-row"><span class="def-key">JSON</span><span class="def-val">รูปแบบข้อมูลเหมือน dict ใช้กับ API/ไฟล์</span></div>
+              <div class="note" style="margin-top:2px;">📌 dict ดีกว่า variables แยก เพราะรวมข้อมูลไว้ที่เดียว ส่งต่อ function ง่าย</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Class vs Object -->
+      <div class="section">
+        <div class="section-header"><span>🔷</span> 2. Class &amp; Object — แนวคิด OOP (ข้อ 1)</div>
+        <div class="section-body">
+          <table>
+            <tr><th></th><th>Class</th><th>Object (Instance)</th></tr>
+            <tr><td><b>คืออะไร</b></td><td>แม่แบบ / blueprint</td><td>สิ่งที่สร้างจาก class</td></tr>
+            <tr><td><b>ตัวอย่าง</b></td><td>แบบบ้าน, พิมพ์คุกกี้</td><td>บ้านหลังจริง, คุกกี้ชิ้นจริง</td></tr>
+            <tr><td><b>Attribute</b></td><td>นิยามตัวแปรของ object</td><td>ค่าจริงของตัวแปร</td></tr>
+            <tr><td><b>Method</b></td><td>นิยาม function ของ object</td><td>เรียกใช้ฟังก์ชันนั้น</td></tr>
+          </table>
+          <div class="flex-row" style="margin-top:2px;">
+            <div>
+              <div class="def-row"><span class="def-key">Attribute</span><span class="def-val">ตัวแปรของ object เช่น <code>self.color</code></span></div>
+              <div class="def-row"><span class="def-key">Method</span><span class="def-val">ฟังก์ชันของ object เช่น <code>def bounce(self)</code></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Class Syntax -->
+      <div class="section">
+        <div class="section-header bg-green"><span>🐍</span> 3. โครงสร้าง Class พื้นฐาน (ข้อ 2)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="kw">class</span> <span class="fn">Ball</span>:
+    <span class="cm"># กำหนด attribute โดยตรง (ไม่มี __init__)</span>
+    <span class="kw">def</span> <span class="fn">display</span>(self):
+        print(<span class="st">f"Color:{self.color}, Size:{self.size}"</span>)
+
+    <span class="kw">def</span> <span class="fn">kick</span>(self):
+        print(<span class="st">"Ball move forward!"</span>)
+
+<span class="cm"># สร้าง object และกำหนด attribute</span>
+myBall = Ball()
+myBall.color = <span class="st">"red"</span>
+myBall.size = <span class="st">"small"</span>
+myBall.display()
+myBall.kick()</div>
+          <div class="note">📌 <code>self</code> = ตัว object เอง, ต้องมีเป็น parameter แรกของทุก method เสมอ</div>
+        </div>
+      </div>
+
+      <!-- 4. __init__ Constructor -->
+      <div class="section">
+        <div class="section-header bg-purple"><span>⚙️</span> 4. Constructor __init__ (ข้อ 3)</div>
+        <div class="section-body">
+          <p style="font-size:6.2pt;margin-bottom:2px;"><span class="accent">__init__</span> ถูกเรียกอัตโนมัติตอนสร้าง object — ใช้กำหนดค่าเริ่มต้น</p>
+          <div class="code-block"><span class="kw">class</span> <span class="fn">Person</span>:
+    <span class="kw">def</span> <span class="sp">__init__</span>(self, name, age, email):
+        self.name  = name   <span class="cm"># กำหนด attribute</span>
+        self.age   = age
+        self.email = email
+
+    <span class="kw">def</span> <span class="fn">display</span>(self):
+        print(<span class="st">f"Name:{self.name}, Age:{self.age}"</span>)
+        print(<span class="st">f"Email:{self.email}"</span>)
+
+<span class="cm"># สร้างพร้อมส่งค่า (ข้อ 3)</span>
+p1 = Person(<span class="st">"Sarayut"</span>, <span class="nm">40</span>, <span class="st">"s@ksu.ac.th"</span>)
+p2 = Person(<span class="st">"Mr. A"</span>, <span class="nm">20</span>, <span class="st">"a@gmail.com"</span>)
+p1.display(); p2.display()</div>
+        </div>
+      </div>
+
+      <!-- 5. __str__ -->
+      <div class="section">
+        <div class="section-header bg-purple"><span>🖨️</span> 5. __str__ — print(object) (ข้อ 4)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="kw">def</span> <span class="sp">__str__</span>(self):
+    <span class="kw">return</span> (<span class="st">f"Name: {self.name}\n"</span>
+            <span class="st">f"Age : {self.age}\n"</span>
+            <span class="st">f"Email: {self.email}"</span>)
+
+<span class="cm"># เรียกใช้ → print(p1) แสดงข้อความสวยงาม</span></div>
+          <table>
+            <tr><th class="p">Special Method</th><th class="p">เรียกเมื่อ</th></tr>
+            <tr><td><code>__init__(self,...)</code></td><td>สร้าง object ใหม่</td></tr>
+            <tr><td><code>__str__(self)</code></td><td><code>print(obj)</code> หรือ <code>str(obj)</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end left col -->
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <div class="col">
+
+      <!-- 6. Inheritance -->
+      <div class="section">
+        <div class="section-header bg-green"><span>🧬</span> 6. Inheritance — การสืบทอด (ข้อ 6, 8, 9)</div>
+        <div class="section-body">
+          <p style="font-size:6.2pt;margin-bottom:2px;"><span class="accent">ChildClass(ParentClass)</span> — รับ attribute + method ของ parent มาทั้งหมด</p>
+          <div class="code-block"><span class="cm"># pet.py — Parent Class</span>
+<span class="kw">class</span> <span class="fn">Pet</span>:
+    <span class="kw">def</span> <span class="sp">__init__</span>(self, name, breed, age):
+        self.name = name; self.breed = breed; self.age = age
+    <span class="kw">def</span> <span class="fn">display_info</span>(self):
+        <span class="kw">return</span> <span class="st">f"Name:{self.name}, Breed:{self.breed}, Age:{self.age}"</span>
+    <span class="kw">def</span> <span class="fn">makeSound</span>(self):
+        <span class="kw">return</span> <span class="st">"This pet makes a sound."</span>
+
+<span class="cm"># dog.py — Child Class</span>
+<span class="kw">class</span> <span class="fn">Dog</span>(Pet):          <span class="cm"># สืบทอดจาก Pet</span>
+    <span class="kw">def</span> <span class="fn">makeSound</span>(self): <span class="cm"># Override method</span>
+        <span class="kw">return</span> <span class="st">f"{self.name} says Woof!"</span>
+    <span class="kw">def</span> <span class="fn">bark</span>(self):
+        <span class="kw">return</span> self.makeSound()
+
+<span class="cm"># cat.py</span>
+<span class="kw">class</span> <span class="fn">Cat</span>(Pet):
+    <span class="kw">def</span> <span class="fn">makeSound</span>(self):
+        <span class="kw">return</span> <span class="st">f"{self.name} says Meow!"</span></div>
+          <div class="note">📌 ข้อ 8: Employee(Person) เพิ่ม salary + update_salary() &nbsp; ข้อ 9: Student(Person) เพิ่ม enroll_course()</div>
+        </div>
+      </div>
+
+      <!-- 7. Polymorphism -->
+      <div class="section">
+        <div class="section-header bg-orange"><span>🔄</span> 7. Polymorphism — method ชื่อเดียวกัน ผลต่างกัน (ข้อ 7, 10)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="cm"># ข้อ 7: Cat 3 ตัว + Dog 3 ตัว เรียก makeSound() เหมือนกัน</span>
+<span class="kw">from</span> cat <span class="kw">import</span> *; <span class="kw">from</span> dog <span class="kw">import</span> *
+
+pets = [Cat(<span class="st">"C1"</span>,<span class="st">"Siamese"</span>,<span class="nm">2</span>), Dog(<span class="st">"D1"</span>,<span class="st">"Beagle"</span>,<span class="nm">3</span>),
+        Cat(<span class="st">"C2"</span>,<span class="st">"Maine"</span>,<span class="nm">3</span>),   Dog(<span class="st">"D2"</span>,<span class="st">"Golden"</span>,<span class="nm">4</span>),
+        Cat(<span class="st">"C3"</span>,<span class="st">"Persian"</span>,<span class="nm">1</span>), Dog(<span class="st">"D3"</span>,<span class="st">"Border"</span>,<span class="nm">1</span>)]
+
+<span class="kw">for</span> i, pet <span class="kw">in</span> enumerate(pets):
+    print(i+<span class="nm">1</span>, pet.makeSound()) <span class="cm"># Cat→Meow, Dog→Woof</span></div>
+          <table style="margin-top:2px;">
+            <tr><th class="o">แนวคิด OOP</th><th class="o">ความหมาย</th></tr>
+            <tr><td>Inheritance</td><td>Child รับ method/attribute ของ Parent</td></tr>
+            <tr><td>Override</td><td>Child เขียน method ทับ Parent</td></tr>
+            <tr><td>Polymorphism</td><td>เรียก method เดิมกับ object ต่างชนิด → ผลต่างกัน</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 8. Employee / Student Pattern -->
+      <div class="section">
+        <div class="section-header bg-teal"><span>👤</span> 8. Pattern: Employee &amp; Student สืบทอดจาก Person (ข้อ 8–9)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="kw">class</span> <span class="fn">Employee</span>(Person):
+    <span class="kw">def</span> <span class="sp">__init__</span>(self, name, age, email, salary):
+        super().__init__(name, age, email) <span class="cm"># เรียก __init__ ของ Person</span>
+        self.salary = salary
+    <span class="kw">def</span> <span class="fn">update_salary</span>(self, new_sal):
+        self.salary = new_sal
+        print(<span class="st">f"Salary updated to {self.salary}"</span>)
+
+<span class="kw">class</span> <span class="fn">Student</span>(Person):
+    <span class="kw">def</span> <span class="sp">__init__</span>(self, name, age, email, student_id):
+        super().__init__(name, age, email)
+        self.student_id = student_id
+        self.courses = []              <span class="cm"># list เก็บรายวิชา</span>
+    <span class="kw">def</span> <span class="fn">enroll_course</span>(self, course):
+        self.courses.append(course)
+    <span class="kw">def</span> <span class="fn">display_courses</span>(self):
+        print(<span class="st">"Courses:"</span>, self.courses)</div>
+          <div class="note">📌 <code>super().__init__(...)</code> = เรียก constructor ของ class แม่ เพื่อไม่ต้องเขียน attribute ซ้ำ</div>
+        </div>
+      </div>
+
+      <!-- 9. Lab exercises -->
+      <div class="section">
+        <div class="section-header"><span>📝</span> สรุปโจทย์ใบงานที่ 8 (ข้อ 1–10)</div>
+        <div class="section-body">
+          <table class="lab-table">
+            <tr><th>ข้อ</th><th>โจทย์</th><th>ความรู้ที่ใช้</th></tr>
+            <tr><td>1a–e</td><td>Class vs Object, Attribute, Method, bark()</td><td>ทฤษฎี OOP</td></tr>
+            <tr><td>2</td><td>Class Person ไม่มี constructor</td><td><code>class, def, self</code></td></tr>
+            <tr><td>3</td><td>เพิ่ม __init__ สร้าง person 2 คน</td><td><code>__init__(self,...)</code></td></tr>
+            <tr><td>4</td><td>เพิ่ม __str__ ให้ print(person)</td><td><code>__str__(self)</code></td></tr>
+            <tr><td>5</td><td>Class HotDog + cook() + addCondiment()</td><td>method, attribute</td></tr>
+            <tr><td>6</td><td>Pet → Dog, Cat (Inheritance) แยกไฟล์</td><td><code>class Dog(Pet)</code></td></tr>
+            <tr><td>7</td><td>Polymorphism Cat 3 + Dog 3 → makeSound()</td><td><code>list, for, override</code></td></tr>
+            <tr><td>8</td><td>Employee(Person) + update_salary()</td><td><code>super().__init__</code></td></tr>
+            <tr><td>9</td><td>Student(Person) + enroll_course()</td><td><code>list.append()</code></td></tr>
+            <tr><td>10</td><td>Teacher + Student Polymorphism 3+3</td><td><code>display_info()</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end right col -->
+  </div>
+
+  <div class="footer">
+    📘 รายวิชาการโปรแกรมคอมพิวเตอร์ (Computer Programming) · ใบงานที่ 8: Class and Objects (OOP) · ผศ.ดร. สรายุทธ กรวิรัตน์ · สาขาวิชาวิศวกรรมคอมพิวเตอร์ · ปีการศึกษา 2568
+  </div>
+</div>
+</body>
+</html>

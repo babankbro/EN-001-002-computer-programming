@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Sheet 06 - Data Table and File CSV</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+@page {
+  size: A4;
+  margin: 7mm 8mm;
+}
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 7pt;
+  line-height: 1.3;
+  color: #1a1a1a;
+  background: white;
+  width: 100%;
+}
+
+.page {
+  width: 100%;
+  height: 277mm;
+  overflow: hidden;
+}
+
+/* Header */
+.sheet-header {
+  background: linear-gradient(135deg, #1A3C5E 0%, #2E6DA4 100%);
+  color: white;
+  padding: 3px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+.sheet-header .title { font-size: 10pt; font-weight: 700; }
+.sheet-header .sub { font-size: 6.5pt; opacity: 0.9; }
+
+/* 2-column layout */
+.columns {
+  display: flex;
+  gap: 5px;
+  height: calc(100% - 22px);
+}
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Sections */
+.section {
+  border: 1px solid #d0dce8;
+  border-radius: 3px;
+  overflow: hidden;
+  break-inside: avoid;
+}
+.section-header {
+  background: #2E6DA4;
+  color: white;
+  font-size: 7pt;
+  font-weight: 700;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.section-header .icon { font-size: 8pt; }
+.section-body {
+  padding: 3px 5px;
+  background: #f8fbff;
+}
+
+/* Code blocks */
+.code-block {
+  background: #F0F4F8;
+  border: 1px solid #c8d8e8;
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 6pt;
+  line-height: 1.4;
+  margin: 2px 0;
+  white-space: pre;
+  color: #1a1a2e;
+}
+
+/* Inline code */
+code {
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 6pt;
+  background: #e8f0f8;
+  padding: 0 2px;
+  border-radius: 2px;
+  color: #1a3c5e;
+}
+
+/* Comment style */
+.comment { color: #6a8a6a; font-style: italic; }
+.kw { color: #0066cc; font-weight: 600; }
+.str { color: #b8600a; }
+.num { color: #7a3f9c; }
+.fn { color: #1a6a4a; }
+
+/* Small text */
+.note {
+  font-size: 6pt;
+  color: #555;
+  font-style: italic;
+  margin-top: 1px;
+}
+.accent { color: #E85D04; font-weight: 600; }
+.blue { color: #2E6DA4; font-weight: 600; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 6.5pt;
+  margin: 2px 0;
+}
+th {
+  background: #2E6DA4;
+  color: white;
+  padding: 1px 3px;
+  font-weight: 600;
+  text-align: left;
+}
+td {
+  padding: 1px 3px;
+  border-bottom: 1px solid #dce8f0;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #f0f6fc; }
+
+/* Lab exercises table */
+.lab-table th { background: #E85D04; }
+.lab-table td code { font-size: 5.5pt; }
+
+/* Bullet list */
+ul.mini {
+  padding-left: 10px;
+  margin: 1px 0;
+}
+ul.mini li { margin-bottom: 1px; }
+
+/* Flex row */
+.flex-row { display: flex; gap: 4px; }
+.flex-row > * { flex: 1; }
+
+/* Row label */
+.label {
+  font-weight: 600;
+  color: #1A3C5E;
+  min-width: 45px;
+  display: inline-block;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  font-size: 5.5pt;
+  color: #888;
+  padding-top: 2px;
+  border-top: 1px solid #ddd;
+  margin-top: 2px;
+}
+
+/* Inline definition row */
+.def-row {
+  display: flex;
+  gap: 3px;
+  margin: 1px 0;
+  align-items: baseline;
+}
+.def-key {
+  font-weight: 700;
+  color: #1A3C5E;
+  min-width: 55px;
+  font-size: 6.5pt;
+}
+.def-val { font-size: 6.5pt; color: #333; flex: 1; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="sheet-header">
+    <div>
+      <div class="title">📊 Review Sheet ใบงานที่ 6 — Data Table &amp; File CSV</div>
+      <div class="sub">Computer Programming · Work with Data, Matplotlib, NumPy, Pandas</div>
+    </div>
+    <div style="text-align:right; font-size:6pt; opacity:0.85;">
+      Slide: 06 Work with data and file csv<br>
+      Lab: ใบงานที่ 06 (ข้อ 1–10)
+    </div>
+  </div>
+
+  <div class="columns">
+    <!-- ===== LEFT COLUMN ===== -->
+    <div class="col">
+
+      <!-- 1. ติดตั้ง packages -->
+      <div class="section">
+        <div class="section-header"><span class="icon">📦</span> 1. ติดตั้ง Packages ที่จำเป็น (ข้อ 2)</div>
+        <div class="section-body">
+          <p class="note">เปิด cmd ในฐานะ Admin แล้วรัน:</p>
+          <div class="code-block">python.exe -m pip install --upgrade pip
+pip install matplotlib
+pip install numpy
+pip install pandas</div>
+          <div class="flex-row" style="margin-top:2px;">
+            <div>
+              <div class="def-row"><span class="def-key">matplotlib</span><span class="def-val">วาดกราฟ, plot จุด/เส้น</span></div>
+              <div class="def-row"><span class="def-key">numpy</span><span class="def-val">จัดการ array / matrix</span></div>
+              <div class="def-row"><span class="def-key">pandas</span><span class="def-val">อ่าน CSV / จัดการ DataFrame</span></div>
+            </div>
+          </div>
+          <div class="code-block"><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd</div>
+        </div>
+      </div>
+
+      <!-- 2. Data Table (2D List) -->
+      <div class="section">
+        <div class="section-header"><span class="icon">📋</span> 2. ตารางข้อมูล (Data Table / 2D List) — ข้อ 1</div>
+        <div class="section-body">
+          <p>ตารางข้อมูลใน Python คือ <span class="accent">list ซ้อน list</span> (list of lists)</p>
+          <div class="code-block"><span class="comment"># สร้างตาราง scores [row][col]</span>
+scores = [[<span class="num">85</span>, <span class="num">90</span>, <span class="num">78</span>],
+           [<span class="num">92</span>, <span class="num">88</span>, <span class="num">95</span>],
+           [<span class="num">70</span>, <span class="num">75</span>, <span class="num">80</span>]]
+
+scores[<span class="num">0</span>][<span class="num">1</span>]        <span class="comment"># → 90 (row 0, col 1)</span>
+scores[<span class="num">1</span>][<span class="num">2</span>]        <span class="comment"># → 95</span>
+scores[<span class="num">0</span>][<span class="num">2</span>] = <span class="num">0</span>   <span class="comment"># แก้ไขค่า (ข้อ d)</span>
+
+<span class="comment"># เพิ่ม row (ข้อ e)</span>
+scores.append([<span class="num">88</span>, <span class="num">91</span>, <span class="num">86</span>])</div>
+
+          <table>
+            <tr><th>Operation</th><th>Code</th><th>ผล</th></tr>
+            <tr><td>ดูทั้งตาราง</td><td><code>print(scores)</code></td><td>แสดง list ทั้งหมด</td></tr>
+            <tr><td>ดู row</td><td><code>scores[i]</code></td><td>list แถวที่ i</td></tr>
+            <tr><td>ดูค่าเดียว</td><td><code>scores[i][j]</code></td><td>ค่าแถว i คอลัมน์ j</td></tr>
+            <tr><td>แก้ไขค่า</td><td><code>scores[i][j] = v</code></td><td>เปลี่ยนเป็น v</td></tr>
+            <tr><td>เพิ่ม row</td><td><code>scores.append([...])</code></td><td>เพิ่มแถวใหม่</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Matplotlib วาดกราฟ -->
+      <div class="section">
+        <div class="section-header"><span class="icon">📈</span> 3. Matplotlib — วาดกราฟจุดและเส้น (ข้อ 3–4)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+xs = [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>,<span class="num">7</span>,<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>]
+ys = [<span class="num">4</span>,<span class="num">8</span>,<span class="num">5</span>,<span class="num">6</span>,<span class="num">8</span>,<span class="num">2</span>,<span class="num">1</span>,<span class="num">4</span>,<span class="num">3</span>,<span class="num">1</span>]
+
+plt.scatter(xs, ys)           <span class="comment"># วาดจุด (ข้อ 3)</span>
+plt.plot(xs, ys, <span class="str">'b-'</span>)       <span class="comment"># เส้นสีน้ำเงิน (ข้อ 4)</span>
+
+<span class="comment"># ใส่ชื่อจุด (ข้อ 4)</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(len(xs)):
+    plt.annotate(<span class="str">f'P{i+1}'</span>,
+                 (xs[i], ys[i]),
+                 textcoords=<span class="str">'offset points'</span>,
+                 xytext=(<span class="num">5</span>,<span class="num">5</span>))
+
+plt.title(<span class="str">'My Graph'</span>)
+plt.xlabel(<span class="str">'X'</span>); plt.ylabel(<span class="str">'Y'</span>)
+plt.show()</div>
+          <table>
+            <tr><th>Function</th><th>ความหมาย</th></tr>
+            <tr><td><code>plt.scatter(xs,ys)</code></td><td>วาดจุด</td></tr>
+            <tr><td><code>plt.plot(xs,ys,'b-')</code></td><td>วาดเส้นสีน้ำเงิน</td></tr>
+            <tr><td><code>plt.annotate(txt,(x,y))</code></td><td>ใส่ข้อความกำกับจุด</td></tr>
+            <tr><td><code>plt.show()</code></td><td>แสดงกราฟ</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. อ่านไฟล์ text -->
+      <div class="section">
+        <div class="section-header"><span class="icon">📄</span> 4. อ่านไฟล์ข้อความ (Read Text File) — ข้อ 5</div>
+        <div class="section-body">
+          <div class="code-block"><span class="comment"># อ่าน points.txt เก็บพิกัดแล้ววาดกราฟ</span>
+xs, ys = [], []
+<span class="kw">with</span> open(<span class="str">'points.txt'</span>, <span class="str">'r'</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        parts = line.strip().split(<span class="str">','</span>)
+        xs.append(float(parts[<span class="num">0</span>]))
+        ys.append(float(parts[<span class="num">1</span>]))
+
+plt.scatter(xs, ys)
+plt.show()</div>
+          <div class="note">📌 รูปแบบไฟล์ points.txt: แต่ละบรรทัดคือ <code>x,y</code> เช่น <code>1.5,3.2</code></div>
+        </div>
+      </div>
+
+    </div><!-- end left col -->
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <div class="col">
+
+      <!-- 5. Pandas อ่าน CSV -->
+      <div class="section">
+        <div class="section-header"><span class="icon">🐼</span> 5. Pandas — อ่าน CSV และ DataFrame (ข้อ 6)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="comment"># อ่านไฟล์ CSV</span>
+df = pd.read_csv(<span class="str">'travel.csv'</span>)
+
+<span class="comment"># ดูข้อมูลเบื้องต้น</span>
+print(df)             <span class="comment"># แสดงตารางทั้งหมด</span>
+print(df.head())      <span class="comment"># 5 แถวแรก</span>
+print(df.describe())  <span class="comment"># สถิติพื้นฐาน</span>
+print(df.shape)       <span class="comment"># (จำนวน row, col)</span>
+print(df.columns)     <span class="comment"># ชื่อคอลัมน์</span>
+
+<span class="comment"># เข้าถึงคอลัมน์</span>
+df[<span class="str">'ชื่อคอลัมน์'</span>]
+df.iloc[<span class="num">0</span>]          <span class="comment"># แถวที่ 0</span></div>
+          <table>
+            <tr><th>Method</th><th>ผล</th></tr>
+            <tr><td><code>df.head(n)</code></td><td>n แถวแรก (default=5)</td></tr>
+            <tr><td><code>df.tail(n)</code></td><td>n แถวสุดท้าย</td></tr>
+            <tr><td><code>df.describe()</code></td><td>mean, std, min, max, ...</td></tr>
+            <tr><td><code>df.shape</code></td><td>(rows, cols)</td></tr>
+            <tr><td><code>df['col']</code></td><td>ดึงคอลัมน์เดียว (Series)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. Plot จาก DataFrame -->
+      <div class="section">
+        <div class="section-header"><span class="icon">🗺️</span> 6. Plot พิกัดจาก DataFrame (ข้อ 7)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="comment"># สมมติ df มีคอลัมน์ Lat, Lng, Name</span>
+lats = df[<span class="str">'Lat'</span>].tolist()
+lngs = df[<span class="str">'Lng'</span>].tolist()
+names = df[<span class="str">'Name'</span>].tolist()
+
+plt.figure(figsize=(<span class="num">8</span>,<span class="num">6</span>))
+plt.scatter(lngs, lats, color=<span class="str">'red'</span>)
+
+<span class="kw">for</span> i <span class="kw">in</span> range(len(names)):
+    plt.annotate(names[i], (lngs[i], lats[i]),
+                 xytext=(<span class="num">3</span>,<span class="num">3</span>),
+                 textcoords=<span class="str">'offset points'</span>,
+                 fontsize=<span class="num">8</span>)
+plt.show()</div>
+        </div>
+      </div>
+
+      <!-- 7. Distance Matrix -->
+      <div class="section">
+        <div class="section-header"><span class="icon">📐</span> 7. ตารางระยะทาง (Distance Matrix) — ข้อ 8–9</div>
+        <div class="section-body">
+          <div class="code-block"><span class="comment"># อ่าน DM.csv ตารางระยะทาง</span>
+dm = pd.read_csv(<span class="str">'DM.csv'</span>, index_col=<span class="num">0</span>)
+
+<span class="comment"># ระยะทาง T8→T9→T10 (ข้อ 8)</span>
+d1 = dm.loc[<span class="str">'T8'</span>, <span class="str">'T9'</span>]   <span class="comment"># T8 ไป T9</span>
+d2 = dm.loc[<span class="str">'T9'</span>, <span class="str">'T10'</span>]  <span class="comment"># T9 ไป T10</span>
+total = d1 + d2
+print(<span class="str">f'ระยะทางรวม: {total}'</span>)
+
+<span class="comment"># คำนวณเส้นทาง T1→...→T10→T1 (ข้อ 9)</span>
+route = [<span class="str">'T1'</span>,<span class="str">'T2'</span>,<span class="str">'T3'</span>,<span class="str">'T4'</span>,<span class="str">'T5'</span>,
+         <span class="str">'T6'</span>,<span class="str">'T7'</span>,<span class="str">'T8'</span>,<span class="str">'T9'</span>,<span class="str">'T10'</span>,<span class="str">'T1'</span>]
+total = sum(dm.loc[route[i], route[i+<span class="num">1</span>]]
+            <span class="kw">for</span> i <span class="kw">in</span> range(len(route)-<span class="num">1</span>))
+print(<span class="str">f'ระยะทางทั้งหมด: {total}'</span>)</div>
+          <div class="note">📌 <code>index_col=0</code> กำหนดให้คอลัมน์แรกเป็น index (ชื่อเมือง)</div>
+        </div>
+      </div>
+
+      <!-- 8. Lab Exercises Table -->
+      <div class="section">
+        <div class="section-header"><span class="icon">📝</span> สรุปโจทย์ใบงานที่ 6 (ข้อ 1–10)</div>
+        <div class="section-body">
+          <table class="lab-table">
+            <tr><th>ข้อ</th><th>โจทย์</th><th>ความรู้ที่ใช้</th></tr>
+            <tr><td>1a–c</td><td>สร้าง scores, เข้าถึงค่า</td><td><code>list[][],print</code></td></tr>
+            <tr><td>1d</td><td>แก้ไขค่า 4→0</td><td><code>scores[i][j]=0</code></td></tr>
+            <tr><td>1e</td><td>เพิ่ม row ใหม่</td><td><code>append([...])</code></td></tr>
+            <tr><td>2</td><td>ติดตั้ง packages</td><td><code>pip install ...</code></td></tr>
+            <tr><td>3</td><td>วาดกราฟจุดจาก xs,ys</td><td><code>plt.scatter()</code></td></tr>
+            <tr><td>4</td><td>ชื่อจุด + เส้นสีน้ำเงิน</td><td><code>annotate, plot('b-')</code></td></tr>
+            <tr><td>5</td><td>อ่าน points.txt วาดกราฟ</td><td><code>open(), split()</code></td></tr>
+            <tr><td>6</td><td>อ่าน travel.csv + สถิติ</td><td><code>pd.read_csv, describe()</code></td></tr>
+            <tr><td>7</td><td>plot สถานที่จาก df</td><td><code>df['col'], scatter</code></td></tr>
+            <tr><td>8</td><td>คำนวณระยะ T8→T9→T10</td><td><code>dm.loc['Tx','Ty']</code></td></tr>
+            <tr><td>9</td><td>ระยะทาง T1→...→T10→T1</td><td><code>sum(), for loop</code></td></tr>
+            <tr><td>10*</td><td>หาเส้นทางสั้นกว่า (TSP)</td><td>permutations / greedy</td></tr>
+          </table>
+          <div class="note" style="margin-top:2px;">* ข้อ 10 เป็น bonus — ใช้ <code>itertools.permutations</code> หรือ greedy algorithm</div>
+          <div class="code-block" style="margin-top:2px;"><span class="kw">from</span> itertools <span class="kw">import</span> permutations
+cities = [<span class="str">'T1'</span>,<span class="str">'T2'</span>,...,<span class="str">'T10'</span>]
+best = min(permutations(cities[<span class="num">1</span>:]),
+    key=<span class="kw">lambda</span> p: route_dist([cities[<span class="num">0</span>]]+list(p)+[cities[<span class="num">0</span>]]))</div>
+        </div>
+      </div>
+
+    </div><!-- end right col -->
+  </div><!-- end columns -->
+
+  <div class="footer">
+    📘 รายวิชาการโปรแกรมคอมพิวเตอร์ (Computer Programming) · ใบงานที่ 6: Data Table and File CSV · ผศ.ดร. สรายุทธ กรวิรัตน์ · สาขาวิชาวิศวกรรมคอมพิวเตอร์ · ปีการศึกษา 2568
+  </div>
+</div>
+</body>
+</html>

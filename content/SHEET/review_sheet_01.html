@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Review Sheet 01 - Getting Started Python</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 7mm 8mm; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 7pt;
+  line-height: 1.35;
+  color: #1a1a1a;
+  background: white;
+}
+
+.page { width: 100%; height: 277mm; overflow: hidden; }
+
+.sheet-header {
+  background: linear-gradient(135deg, #1A3C5E 0%, #2E6DA4 100%);
+  color: white;
+  padding: 3px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+.sheet-header .title { font-size: 10pt; font-weight: 700; }
+.sheet-header .sub { font-size: 6pt; opacity: 0.9; }
+
+.columns { display: flex; gap: 5px; height: calc(100% - 22px); }
+.col { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.section { border: 1px solid #d0dce8; border-radius: 3px; overflow: hidden; }
+.section-header {
+  background: #2E6DA4;
+  color: white; font-size: 7pt; font-weight: 700;
+  padding: 2px 6px; display: flex; align-items: center; gap: 3px;
+}
+.bg-green  { background: #2a7a4a !important; }
+.bg-purple { background: #6a3aaa !important; }
+.bg-orange { background: #c0510a !important; }
+.bg-teal   { background: #1a7a7a !important; }
+
+.section-body { padding: 3px 5px; background: #f8fbff; }
+
+.code-block {
+  background: #F0F4F8; border: 1px solid #c8d8e8; border-radius: 2px;
+  padding: 2px 4px;
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 6pt; line-height: 1.4; margin: 2px 0; white-space: pre; color: #1a1a2e;
+}
+code {
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 6pt; background: #e8f0f8; padding: 0 2px; border-radius: 2px; color: #1a3c5e;
+}
+.cm { color: #5a8a5a; font-style: italic; }
+.kw { color: #0055bb; font-weight: 600; }
+.st { color: #b8600a; }
+.nm { color: #7a3f9c; }
+.fn { color: #1a6a4a; font-weight: 600; }
+.er { color: #cc2200; font-weight: 600; }
+
+.note { font-size: 6pt; color: #555; font-style: italic; margin-top: 1px; }
+.accent { color: #E85D04; font-weight: 700; }
+.blue { color: #2E6DA4; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; font-size: 6.5pt; margin: 2px 0; }
+th { background: #2E6DA4; color: white; padding: 1px 3px; font-weight: 600; text-align: left; }
+th.g { background: #2a7a4a; }
+th.o { background: #c0510a; }
+th.p { background: #6a3aaa; }
+td { padding: 1px 3px; border-bottom: 1px solid #dce8f0; vertical-align: top; }
+tr:nth-child(even) td { background: #f0f6fc; }
+.lab-table th { background: #E85D04; }
+
+.flex-row { display: flex; gap: 4px; }
+.flex-row > * { flex: 1; }
+
+.def-row { display: flex; gap: 3px; margin: 1px 0; align-items: baseline; }
+.def-key { font-weight: 700; color: #1A3C5E; min-width: 62px; font-size: 6.5pt; }
+.def-val { font-size: 6.5pt; color: #333; flex: 1; }
+
+.step {
+  display: flex; align-items: flex-start; gap: 4px; margin: 2px 0;
+}
+.step-num {
+  background: #2E6DA4; color: white; font-size: 6pt; font-weight: 700;
+  min-width: 14px; height: 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 0px; flex-shrink: 0;
+}
+.step-num.g { background: #2a7a4a; }
+.step-body { font-size: 6.5pt; flex: 1; }
+
+.footer {
+  text-align: center; font-size: 5.5pt; color: #888;
+  padding-top: 2px; border-top: 1px solid #ddd; margin-top: 2px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="sheet-header">
+    <div>
+      <div class="title">🐍 Review Sheet ใบงานที่ 1 — Getting Started Python</div>
+      <div class="sub">Computer Programming · การติดตั้งเครื่องมือและการโปรแกรมเบื้องต้น</div>
+    </div>
+    <div style="text-align:right;font-size:5.8pt;opacity:0.85;">Slide: 01 Get Started<br>Lab: ใบงานที่ 01 (ข้อ 1–7)</div>
+  </div>
+
+  <div class="columns">
+
+    <!-- ===== LEFT COLUMN ===== -->
+    <div class="col">
+
+      <!-- 1. Python คืออะไร -->
+      <div class="section">
+        <div class="section-header"><span>💡</span> 1. Programming &amp; Python คืออะไร</div>
+        <div class="section-body">
+          <p>โปรแกรมคือ <span class="accent">ชุดคำสั่ง</span> ที่บอกให้คอมพิวเตอร์ทำงาน — รับ Input → ประมวลผล → ส่ง Output</p>
+          <div class="flex-row" style="margin-top:3px;">
+            <div>
+              <p class="blue" style="margin-bottom:1px;">Python ใช้ทำอะไรได้บ้าง?</p>
+              <ul style="padding-left:10px; font-size:6.5pt;">
+                <li>คำนวณคณิตศาสตร์</li>
+                <li>จัดการข้อความ / ไฟล์</li>
+                <li>AI / Machine Learning</li>
+                <li>IoT / Embedded</li>
+                <li>Web / Automation</li>
+              </ul>
+            </div>
+            <div>
+              <p class="blue" style="margin-bottom:1px;">จุดเด่นของ Python</p>
+              <ul style="padding-left:10px; font-size:6.5pt;">
+                <li>syntax เรียบง่าย อ่านง่าย</li>
+                <li>ไม่ต้องประกาศชนิดตัวแปร</li>
+                <li>library มาก (numpy, pandas...)</li>
+                <li>ทำงานได้หลาย OS</li>
+                <li>ชุมชนนักพัฒนาใหญ่</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ติดตั้ง Python -->
+      <div class="section">
+        <div class="section-header bg-green"><span>⬇️</span> 2. ติดตั้ง Python (ข้อ 1)</div>
+        <div class="section-body">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">ไปที่ <span class="accent">https://www.python.org/downloads/</span> → ดาวน์โหลด Python (เวอร์ชันล่าสุด)</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">ติ๊ก <span class="accent">"Add Python to PATH"</span> ก่อน Install</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">ทดสอบใน cmd/terminal: <code>python --version</code></div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">เปิด <span class="accent">IDLE</span> (ติดมากับ Python) → พิมพ์คำสั่งได้เลย</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. เครื่องมือที่ใช้ -->
+      <div class="section">
+        <div class="section-header bg-teal"><span>🛠️</span> 3. เครื่องมือเขียนโค้ด Python (ข้อ 5–7)</div>
+        <div class="section-body">
+          <table>
+            <tr><th>เครื่องมือ</th><th>ลักษณะ</th><th>เหมาะกับ</th></tr>
+            <tr><td><b>IDLE</b></td><td>ติดมากับ Python, เรียบง่าย</td><td>ผู้เริ่มต้น (ข้อ 1)</td></tr>
+            <tr><td><b>VS Code</b></td><td>Editor เบา, Extension เยอะ</td><td>เขียน .py ไฟล์ (ข้อ 5)</td></tr>
+            <tr><td><b>Jupyter</b></td><td>Notebook, เห็น output ทันที</td><td>Data science (ข้อ 7)</td></tr>
+            <tr><td><b>Google Colab</b></td><td>Jupyter บน cloud, ฟรี</td><td>ไม่ต้องติดตั้ง (ข้อ 6)</td></tr>
+          </table>
+          <div class="step" style="margin-top:3px;">
+            <div class="step-num g">VS</div>
+            <div class="step-body">ดาวน์โหลด VSCode: <span class="accent">https://code.visualstudio.com/download</span> → Install Extension "Python" → เลือก Interpreter → Run</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. print() -->
+      <div class="section">
+        <div class="section-header bg-purple"><span>🖨️</span> 4. คำสั่ง print() — แสดงผล (ข้อ 1, 3, 4)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="cm"># แสดงข้อความ</span>
+print(<span class="st">"Hello, World!"</span>)
+
+<span class="cm"># แสดงตัวเลข</span>
+print(<span class="nm">42</span>)
+print(<span class="nm">3.14</span>)
+
+<span class="cm"># แสดงหลายค่า</span>
+print(<span class="st">"Age:"</span>, <span class="nm">20</span>)
+
+<span class="cm"># f-string (รูปแบบแนะนำ)</span>
+name = <span class="st">"Sarayut"</span>
+print(<span class="st">f"My name is {name}"</span>)
+
+<span class="cm"># ข้อ 3: แนะนำตัว</span>
+print(<span class="st">"My name is Sarayut Gonwirat."</span>)
+print(<span class="st">"I was born November 9, 1986."</span>)
+print(<span class="st">"My favorite color is blue."</span>)</div>
+        </div>
+      </div>
+
+    </div><!-- end left col -->
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <div class="col">
+
+      <!-- 5. การคำนวณ -->
+      <div class="section">
+        <div class="section-header bg-purple"><span>🔢</span> 5. การคำนวณ (ข้อ 2, 4) — Math Operations</div>
+        <div class="section-body">
+          <div class="code-block"><span class="cm"># ข้อ 2: นาทีใน 1 ปี</span>
+minutes_per_year = <span class="nm">365</span> * <span class="nm">24</span> * <span class="nm">60</span>
+print(minutes_per_year)   <span class="cm"># → 525600</span>
+
+<span class="cm"># นาทีใน 1 สัปดาห์ (จาก slide)</span>
+minutes_per_week = <span class="nm">7</span> * <span class="nm">24</span> * <span class="nm">60</span>
+print(minutes_per_week)   <span class="cm"># → 10080</span></div>
+          <table>
+            <tr><th class="p">Operator</th><th class="p">ความหมาย</th><th class="p">ตัวอย่าง</th><th class="p">ผล</th></tr>
+            <tr><td><code>+</code></td><td>บวก</td><td><code>3 + 2</code></td><td>5</td></tr>
+            <tr><td><code>-</code></td><td>ลบ</td><td><code>10 - 4</code></td><td>6</td></tr>
+            <tr><td><code>*</code></td><td>คูณ</td><td><code>7 * 8</code></td><td>56</td></tr>
+            <tr><td><code>/</code></td><td>หาร (ทศนิยม)</td><td><code>10 / 3</code></td><td>3.333</td></tr>
+            <tr><td><code>//</code></td><td>หารเอาจำนวนเต็ม</td><td><code>10 // 3</code></td><td>3</td></tr>
+            <tr><td><code>%</code></td><td>หารเอาเศษ (mod)</td><td><code>10 % 3</code></td><td>1</td></tr>
+            <tr><td><code>**</code></td><td>ยกกำลัง</td><td><code>2 ** 8</code></td><td>256</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. Syntax Error -->
+      <div class="section">
+        <div class="section-header bg-orange"><span>⚠️</span> 6. Syntax Error — ข้อผิดพลาดที่พบบ่อย</div>
+        <div class="section-body">
+          <div class="code-block"><span class="cm"># ❌ ลืมปิดวงเล็บ</span>
+print(<span class="st">"Hello"</span>       <span class="er">← SyntaxError</span>
+
+<span class="cm"># ❌ ลืมเครื่องหมายคำพูด</span>
+print(Hello)          <span class="er">← NameError</span>
+
+<span class="cm"># ✅ ถูกต้อง</span>
+print(<span class="st">"Hello"</span>)
+
+<span class="cm"># ❌ ตัวพิมพ์ใหญ่-เล็กผิด</span>
+Print(<span class="st">"Hello"</span>)         <span class="er">← NameError</span>
+PRINT(<span class="st">"Hello"</span>)         <span class="er">← NameError</span></div>
+          <table style="margin-top:2px;">
+            <tr><th class="o">Error Type</th><th class="o">สาเหตุ</th></tr>
+            <tr><td>SyntaxError</td><td>เขียน syntax ผิด เช่น ลืมปิด () หรือ "" </td></tr>
+            <tr><td>NameError</td><td>เรียกชื่อตัวแปร/ฟังก์ชันที่ไม่มีอยู่</td></tr>
+            <tr><td>IndentError</td><td>ย่อหน้า (indent) ผิด</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7. Jupyter / Colab -->
+      <div class="section">
+        <div class="section-header bg-teal"><span>📓</span> 7. Jupyter Notebook &amp; Google Colab (ข้อ 6–7)</div>
+        <div class="section-body">
+          <div class="flex-row">
+            <div>
+              <p class="blue" style="margin-bottom:2px;">Jupyter Notebook</p>
+              <div class="step"><div class="step-num">1</div><div class="step-body">ติดตั้ง: <code>pip install jupyter</code></div></div>
+              <div class="step"><div class="step-num">2</div><div class="step-body">เปิด: พิมพ์ <code>jupyter notebook</code> ใน terminal</div></div>
+              <div class="step"><div class="step-num">3</div><div class="step-body">สร้าง New Notebook → เลือก Python3</div></div>
+              <div class="step"><div class="step-num">4</div><div class="step-body">Cell แบบ <b>Code</b> → รันด้วย Shift+Enter</div></div>
+              <div class="step"><div class="step-num">5</div><div class="step-body">Cell แบบ <b>Markdown</b> → ใส่คำอธิบาย</div></div>
+            </div>
+            <div>
+              <p class="blue" style="margin-bottom:2px;">Google Colab</p>
+              <div class="step"><div class="step-num g">1</div><div class="step-body">เปิด <span class="accent">colab.research.google.com</span></div></div>
+              <div class="step"><div class="step-num g">2</div><div class="step-body">New notebook → พิมพ์โค้ดใน cell</div></div>
+              <div class="step"><div class="step-num g">3</div><div class="step-body">กด ▶ หรือ Ctrl+Enter เพื่อรัน</div></div>
+              <div class="note" style="margin-top:2px;">📌 Colab ใช้งานฟรี ไม่ต้องติดตั้งอะไร มี GPU ให้ใช้</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Lab exercises -->
+      <div class="section">
+        <div class="section-header"><span>📝</span> สรุปโจทย์ใบงานที่ 1 (ข้อ 1–7)</div>
+        <div class="section-body">
+          <table class="lab-table">
+            <tr><th>ข้อ</th><th>โจทย์</th><th>ความรู้ที่ใช้</th></tr>
+            <tr><td>1</td><td>ติดตั้ง Python + เปิด IDLE แสดงผล</td><td>python.org, IDLE</td></tr>
+            <tr><td>2</td><td>คำนวณจำนวนนาทีใน 1 ปี</td><td><code>365*24*60</code></td></tr>
+            <tr><td>3</td><td>แสดงข้อความแนะนำตัว (ชื่อ, วันเกิด, สีที่ชอบ)</td><td><code>print("...")</code></td></tr>
+            <tr><td>4</td><td>เขียนโปรแกรมแสดงผลตามที่กำหนด</td><td><code>print()</code></td></tr>
+            <tr><td>5</td><td>ติดตั้ง VS Code รันข้อ 4</td><td>VSCode + Python ext.</td></tr>
+            <tr><td>6</td><td>ใช้ Google Colab รันข้อ 4</td><td>colab.google.com</td></tr>
+            <tr><td>7</td><td>ติดตั้ง Jupyter Notebook รันข้อ 4</td><td><code>pip install jupyter</code></td></tr>
+          </table>
+          <div class="note" style="margin-top:2px;">📌 ต้องทำอย่างน้อย 1–5 ข้อ</div>
+        </div>
+      </div>
+
+    </div><!-- end right col -->
+  </div>
+
+  <div class="footer">
+    📘 รายวิชาการโปรแกรมคอมพิวเตอร์ (Computer Programming) · ใบงานที่ 1: Getting Started Python · ผศ.ดร. สรายุทธ กรวิรัตน์ · สาขาวิชาวิศวกรรมคอมพิวเตอร์ · ปีการศึกษา 2568
+  </div>
+</div>
+</body>
+</html>

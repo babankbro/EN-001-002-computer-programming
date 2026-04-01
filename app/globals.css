@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Prose overrides for docx content */
+.prose-docx h1 {
+  @apply text-2xl font-bold mt-8 mb-4 text-gray-900 dark:text-white;
+}
+.prose-docx h2 {
+  @apply text-xl font-bold mt-6 mb-3 text-gray-900 dark:text-white;
+}
+.prose-docx h3 {
+  @apply text-lg font-semibold mt-5 mb-2 text-gray-800 dark:text-gray-100;
+}
+.prose-docx p {
+  @apply my-3 leading-relaxed text-gray-700 dark:text-gray-300;
+}
+.prose-docx ul,
+.prose-docx ol {
+  @apply my-3 ml-6;
+}
+.prose-docx li {
+  @apply my-1 text-gray-700 dark:text-gray-300;
+}
+.prose-docx ul li {
+  @apply list-disc;
+}
+.prose-docx ol li {
+  @apply list-decimal;
+}
+.prose-docx table {
+  @apply w-full my-4 border-collapse border border-gray-300 dark:border-gray-600;
+}
+.prose-docx th {
+  @apply bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 px-3 py-2 text-left text-sm font-semibold;
+}
+.prose-docx td {
+  @apply border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm;
+}
+.prose-docx img {
+  @apply max-w-full h-auto my-4 rounded-lg;
+}
+.prose-docx a {
+  @apply text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300;
+}
+.prose-docx code {
+  @apply bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono text-pink-600 dark:text-pink-400;
+}
+.prose-docx pre {
+  @apply bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto my-4 text-sm;
+}
+.prose-docx pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+.prose-docx strong {
+  @apply font-bold text-gray-900 dark:text-white;
+}
+
+/* ===== Code Block Wrapper ===== */
+.prose-docx .code-block-wrapper {
+  @apply my-5 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.prose-docx .code-block-header {
+  @apply flex items-center justify-between px-4 py-2 text-xs font-medium;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+.dark .prose-docx .code-block-header {
+  background: #0f172a;
+  border-bottom-color: #1e293b;
+}
+.prose-docx .code-block-header .code-lang {
+  @apply text-blue-400 font-semibold tracking-wide uppercase;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.prose-docx .code-block-header .code-label {
+  @apply text-gray-500;
+  font-size: 10px;
+}
+.prose-docx pre.code-block {
+  @apply m-0 p-4 text-sm leading-relaxed overflow-x-auto;
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: 0;
+  font-family: var(--font-code), 'Source Code Pro', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 4;
+}
+.dark .prose-docx pre.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+.prose-docx pre.code-block code {
+  @apply bg-transparent p-0 text-inherit;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ===== Output Block Wrapper ===== */
+.prose-docx .output-block-wrapper {
+  @apply my-5 rounded-xl overflow-hidden border border-emerald-200 dark:border-emerald-800;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.prose-docx .output-block-header {
+  @apply flex items-center px-4 py-2;
+  background: #065f46;
+  border-bottom: 1px solid #047857;
+}
+.dark .prose-docx .output-block-header {
+  background: #022c22;
+  border-bottom-color: #064e3b;
+}
+.prose-docx .output-block-header .output-label {
+  @apply text-emerald-300 font-semibold tracking-wide uppercase;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.prose-docx .output-block-header .output-label::before {
+  content: "▶ ";
+  font-size: 8px;
+  vertical-align: middle;
+}
+.prose-docx pre.output-block {
+  @apply m-0 p-4 text-sm leading-relaxed overflow-x-auto;
+  background: #f0fdf4;
+  color: #14532d;
+  border-radius: 0;
+  font-family: var(--font-code), 'Source Code Pro', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.dark .prose-docx pre.output-block {
+  background: #022c22;
+  color: #a7f3d0;
+}
+.prose-docx pre.output-block code {
+  @apply bg-transparent p-0;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ===== Code Paragraph (from mammoth style mapping) ===== */
+.prose-docx pre.code-paragraph {
+  @apply m-0 p-0 text-sm;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-code), 'Source Code Pro', 'Consolas', monospace;
+}
+
+/* ===== Inline code in prose ===== */
+.prose-docx code {
+  font-family: var(--font-code), 'Source Code Pro', 'Consolas', monospace;
+}
+
+/* Selection */
+::selection {
+  background-color: #3b82f6;
+  color: white;
+}
+
+/* Focus visible */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ===== Print Styles for Exam Results ===== */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide non-essential UI elements when printing */
+  header,
+  aside,
+  footer {
+    display: none !important;
+  }
+
+  #exam-result {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Force black text for printing */
+  #exam-result * {
+    color: black !important;
+    border-color: #d1d5db !important;
+  }
+
+  #exam-result .score-good {
+    color: #16a34a !important;
+  }
+
+  #exam-result .score-warn {
+    color: #ca8a04 !important;
+  }
+
+  #exam-result .score-bad {
+    color: #dc2626 !important;
+  }
+
+  /* Prevent page breaks inside questions */
+  #exam-result > div > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

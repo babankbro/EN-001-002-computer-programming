@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Review Sheet 07 - IoT Internet of Thing</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+@page { size: A4; margin: 7mm 8mm; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 7pt;
+  line-height: 1.3;
+  color: #1a1a1a;
+  background: white;
+  width: 100%;
+}
+
+.page { width: 100%; height: 277mm; overflow: hidden; }
+
+.sheet-header {
+  background: linear-gradient(135deg, #1A3C5E 0%, #2E6DA4 100%);
+  color: white;
+  padding: 3px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+.sheet-header .title { font-size: 10pt; font-weight: 700; }
+.sheet-header .sub { font-size: 6.5pt; opacity: 0.9; }
+
+.columns { display: flex; gap: 5px; height: calc(100% - 22px); }
+.col { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.section { border: 1px solid #d0dce8; border-radius: 3px; overflow: hidden; }
+.section-header {
+  background: #2E6DA4;
+  color: white;
+  font-size: 7pt;
+  font-weight: 700;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.section-header.green { background: #2a7a4a; }
+.section-header.orange { background: #c0510a; }
+.section-header.purple { background: #6a3aaa; }
+.section-body { padding: 3px 5px; background: #f8fbff; }
+
+.code-block {
+  background: #F0F4F8;
+  border: 1px solid #c8d8e8;
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 6pt;
+  line-height: 1.4;
+  margin: 2px 0;
+  white-space: pre;
+  color: #1a1a2e;
+}
+
+code {
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 6pt;
+  background: #e8f0f8;
+  padding: 0 2px;
+  border-radius: 2px;
+  color: #1a3c5e;
+}
+
+.comment { color: #5a8a5a; font-style: italic; }
+.kw { color: #0055bb; font-weight: 600; }
+.str { color: #b8600a; }
+.num { color: #7a3f9c; }
+.fn { color: #1a6a4a; }
+
+.note { font-size: 6pt; color: #555; font-style: italic; margin-top: 1px; }
+.accent { color: #E85D04; font-weight: 600; }
+.blue { color: #2E6DA4; font-weight: 600; }
+.green-text { color: #2a7a4a; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; font-size: 6.5pt; margin: 2px 0; }
+th { background: #2E6DA4; color: white; padding: 1px 3px; font-weight: 600; text-align: left; }
+th.green-h { background: #2a7a4a; }
+th.orange-h { background: #c0510a; }
+td { padding: 1px 3px; border-bottom: 1px solid #dce8f0; vertical-align: top; }
+tr:nth-child(even) td { background: #f0f6fc; }
+
+.lab-table th { background: #E85D04; }
+
+.flex-row { display: flex; gap: 4px; }
+.flex-row > * { flex: 1; }
+
+.def-row { display: flex; gap: 3px; margin: 1px 0; align-items: baseline; }
+.def-key { font-weight: 700; color: #1A3C5E; min-width: 70px; font-size: 6.5pt; }
+.def-val { font-size: 6.5pt; color: #333; flex: 1; }
+
+.tag {
+  display: inline-block;
+  background: #2E6DA4;
+  color: white;
+  font-size: 5.5pt;
+  padding: 0 3px;
+  border-radius: 2px;
+  margin-right: 2px;
+}
+.tag.green { background: #2a7a4a; }
+.tag.orange { background: #c0510a; }
+
+.footer {
+  text-align: center;
+  font-size: 5.5pt;
+  color: #888;
+  padding-top: 2px;
+  border-top: 1px solid #ddd;
+  margin-top: 2px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="sheet-header">
+    <div>
+      <div class="title">🌐 Review Sheet ใบงานที่ 7 — IoT: Internet of Thing</div>
+      <div class="sub">Computer Programming · MicroPython, ESP32/Arduino, Sensor, Actuator, Wokwi Simulator</div>
+    </div>
+    <div style="text-align:right; font-size:6pt; opacity:0.85;">
+      Slide: 07 IoT<br>
+      Lab: ใบงานที่ 07 (ข้อ 1–10)
+    </div>
+  </div>
+
+  <div class="columns">
+
+    <!-- ===== LEFT COLUMN ===== -->
+    <div class="col">
+
+      <!-- 1. IoT Overview -->
+      <div class="section">
+        <div class="section-header"><span>🔌</span> 1. IoT Overview — Microcontroller vs Microprocessor (ข้อ 1)</div>
+        <div class="section-body">
+          <table>
+            <tr><th></th><th>Microcontroller</th><th>Microprocessor</th></tr>
+            <tr><td><b>ตัวอย่าง</b></td><td>Arduino, ESP32, NodeMCU</td><td>Raspberry Pi, Jetson Nano</td></tr>
+            <tr><td><b>OS</b></td><td>ไม่มี OS (รันโค้ดตรง)</td><td>มี OS เช่น Linux</td></tr>
+            <tr><td><b>ภาษา</b></td><td>C/C++, MicroPython</td><td>Python, C, Java ฯลฯ</td></tr>
+            <tr><td><b>ใช้งาน</b></td><td>ควบคุม GPIO, sensor</td><td>ประมวลผลหนัก, AI</td></tr>
+            <tr><td><b>ราคา/ไฟ</b></td><td>ถูก, กินไฟน้อย</td><td>แพงกว่า, กินไฟมาก</td></tr>
+          </table>
+          <div class="flex-row" style="margin-top:2px;">
+            <div>
+              <p><span class="tag">Sensor</span> อ่านสภาพแวดล้อม: DHT22 (temp/humidity), LDR (แสง), PIR (motion), Ultrasonic</p>
+              <p style="margin-top:1px;"><span class="tag orange">Actuator</span> สั่งงาน: LED, Relay, Motor, Solenoid, Buzzer</p>
+            </div>
+          </div>
+          <div class="note" style="margin-top:2px;">📌 IoT = เชื่อม Sensor + Controller + Actuator + Internet ด้วยกัน</div>
+        </div>
+      </div>
+
+      <!-- 2. Wokwi Simulator -->
+      <div class="section">
+        <div class="section-header class" style="background:#6a3aaa;"><span>🖥️</span> 2. Wokwi Simulator — จำลองวงจร ESP32</div>
+        <div class="section-body">
+          <p>เปิดที่ <span class="accent">https://wokwi.com/</span> → เลือก ESP32 + MicroPython</p>
+          <div class="flex-row" style="margin-top:2px;">
+            <div>
+              <div class="def-row"><span class="def-key">diagram.json</span><span class="def-val">ไฟล์วงจร (ต่อขา)</span></div>
+              <div class="def-row"><span class="def-key">main.py</span><span class="def-val">โค้ด MicroPython</span></div>
+              <div class="def-row"><span class="def-key">Pin numbering</span><span class="def-val">ใช้หมายเลข GPIO ของ ESP32</span></div>
+            </div>
+          </div>
+          <table style="margin-top:2px;">
+            <tr><th>ESP32 Pin</th><th>ใช้กับ</th><th>หมายเหตุ</th></tr>
+            <tr><td>GPIO 2</td><td>LED onboard</td><td>Built-in LED</td></tr>
+            <tr><td>GPIO 4, 16–23</td><td>LED ภายนอก</td><td>Digital Output</td></tr>
+            <tr><td>GPIO 4</td><td>DHT22</td><td>Data pin</td></tr>
+            <tr><td>GPIO 26</td><td>Relay</td><td>Digital Output</td></tr>
+            <tr><td>GPIO 34–39</td><td>LDR / ADC</td><td>Input only, Analog</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. MicroPython Basics -->
+      <div class="section">
+        <div class="section-header"><span>🐍</span> 3. MicroPython — GPIO Control พื้นฐาน</div>
+        <div class="section-body">
+          <div class="code-block"><span class="kw">from</span> machine <span class="kw">import</span> Pin
+<span class="kw">import</span> time
+
+<span class="comment"># กำหนด pin เป็น Output</span>
+led = Pin(<span class="num">2</span>, Pin.OUT)
+
+led.value(<span class="num">1</span>)   <span class="comment"># เปิด LED (HIGH)</span>
+led.value(<span class="num">0</span>)   <span class="comment"># ปิด LED (LOW)</span>
+led.on()       <span class="comment"># เปิด (เหมือน value(1))</span>
+led.off()      <span class="comment"># ปิด (เหมือน value(0))</span>
+
+time.sleep(<span class="num">0.5</span>)   <span class="comment"># หน่วงเวลา 0.5 วินาที</span>
+time.sleep_ms(<span class="num">500</span>) <span class="comment"># หน่วง 500 milliseconds</span></div>
+          <table>
+            <tr><th>Mode</th><th>Code</th><th>ความหมาย</th></tr>
+            <tr><td>Output</td><td><code>Pin(n, Pin.OUT)</code></td><td>ส่งสัญญาณออก (LED, Relay)</td></tr>
+            <tr><td>Input</td><td><code>Pin(n, Pin.IN)</code></td><td>รับสัญญาณ (ปุ่ม)</td></tr>
+            <tr><td>Input+Pull</td><td><code>Pin(n, Pin.IN, Pin.PULL_UP)</code></td><td>มี resistor ภายใน</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. LED Blink -->
+      <div class="section">
+        <div class="section-header class" style="background:#2a7a4a;"><span>💡</span> 4. LED Blink ทุก 0.5 วินาที (ข้อ 2–3)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="comment"># ข้อ 3: LED กระพริบทุก 0.5 วินาที</span>
+<span class="kw">from</span> machine <span class="kw">import</span> Pin
+<span class="kw">import</span> time
+
+led = Pin(<span class="num">2</span>, Pin.OUT)
+
+<span class="kw">while True</span>:
+    led.value(<span class="num">1</span>)
+    time.sleep(<span class="num">0.5</span>)
+    led.value(<span class="num">0</span>)
+    time.sleep(<span class="num">0.5</span>)</div>
+          <div class="note">📌 ข้อ 2: ต่อ LED อนุกรมกับ Resistor 220Ω ระหว่าง GPIO กับ GND</div>
+        </div>
+      </div>
+
+    </div><!-- end left col -->
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <div class="col">
+
+      <!-- 5. Multiple LED -->
+      <div class="section">
+        <div class="section-header class" style="background:#2a7a4a;"><span>💡</span> 5. Multiple LED หมุนเวียน (ข้อ 4, 7, 8)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="comment"># ข้อ 4: LED หมุนเวียน 4 หลอด</span>
+pins = [<span class="num">16</span>, <span class="num">17</span>, <span class="num">18</span>, <span class="num">19</span>]
+leds = [Pin(p, Pin.OUT) <span class="kw">for</span> p <span class="kw">in</span> pins]
+
+<span class="kw">while True</span>:
+    <span class="kw">for</span> led <span class="kw">in</span> leds:
+        led.on()
+        time.sleep(<span class="num">0.5</span>)
+        led.off()
+
+<span class="comment"># ข้อ 8: เปิด 1→7 แล้ว 7→1 วนซ้ำ</span>
+<span class="kw">while True</span>:
+    <span class="kw">for</span> led <span class="kw">in</span> leds:           <span class="comment"># 1→7</span>
+        led.on(); time.sleep(<span class="num">0.5</span>); led.off()
+    <span class="kw">for</span> led <span class="kw">in</span> reversed(leds): <span class="comment"># 7→1</span>
+        led.on(); time.sleep(<span class="num">0.5</span>); led.off()</div>
+          <div class="note">📌 ข้อ 7: เพิ่ม pins เป็น 7 ตัว เช่น [16,17,18,19,21,22,23]</div>
+        </div>
+      </div>
+
+      <!-- 6. DHT22 Sensor -->
+      <div class="section">
+        <div class="section-header class" style="background:#6a3aaa;"><span>🌡️</span> 6. DHT22 — อ่านอุณหภูมิ &amp; ความชื้น (ข้อ 5, 9)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="kw">import</span> dht
+<span class="kw">from</span> machine <span class="kw">import</span> Pin
+<span class="kw">import</span> time
+
+sensor = dht.DHT22(Pin(<span class="num">4</span>))
+
+<span class="kw">while True</span>:
+    sensor.measure()              <span class="comment"># อ่านค่า</span>
+    temp = sensor.temperature()  <span class="comment"># องศาเซลเซียส</span>
+    humi = sensor.humidity()     <span class="comment"># เปอร์เซ็นต์</span>
+    print(<span class="str">f'Temp={temp}°C Humidity={humi}%'</span>)
+
+    <span class="comment"># ข้อ 9: Relay เปิดถ้าอุณหภูมิ &gt; 35°C</span>
+    relay = Pin(<span class="num">26</span>, Pin.OUT)
+    relay.value(<span class="num">1</span> <span class="kw">if</span> temp &gt; <span class="num">35</span> <span class="kw">else</span> <span class="num">0</span>)
+    time.sleep(<span class="num">2</span>)</div>
+          <div class="note">📌 DHT22 ต้องการ delay ≥ 2s ระหว่าง measure() แต่ละครั้ง</div>
+        </div>
+      </div>
+
+      <!-- 7. Relay + LDR -->
+      <div class="section">
+        <div class="section-header class" style="background:#c0510a;"><span>⚡</span> 7. Relay &amp; LDR Sensor (ข้อ 6, 10)</div>
+        <div class="section-body">
+          <div class="code-block"><span class="comment"># ข้อ 6: Relay เปิด 5s ปิด 5s</span>
+relay = Pin(<span class="num">26</span>, Pin.OUT)
+<span class="kw">while True</span>:
+    relay.value(<span class="num">1</span>); time.sleep(<span class="num">5</span>)
+    relay.value(<span class="num">0</span>); time.sleep(<span class="num">5</span>)
+
+<span class="comment"># ข้อ 10: LDR → เปิดไฟเมื่อห้องมืด</span>
+<span class="kw">from</span> machine <span class="kw">import</span> ADC
+ldr = ADC(Pin(<span class="num">34</span>))
+ldr.atten(ADC.ATTN_11DB)   <span class="comment"># range 0–3.3V</span>
+relay = Pin(<span class="num">26</span>, Pin.OUT)
+
+<span class="kw">while True</span>:
+    val = ldr.read()         <span class="comment"># 0–4095</span>
+    <span class="comment"># มืด = ค่าสูง, สว่าง = ค่าต่ำ</span>
+    relay.value(<span class="num">1</span> <span class="kw">if</span> val &gt; <span class="num">2000</span> <span class="kw">else</span> <span class="num">0</span>)
+    time.sleep(<span class="num">0.5</span>)</div>
+          <table style="margin-top:2px;">
+            <tr><th class="orange-h">Relay Logic</th><th class="orange-h">value()</th><th class="orange-h">ผล</th></tr>
+            <tr><td>Active HIGH</td><td><code>relay.value(1)</code></td><td>Relay ON (วงจรปิด)</td></tr>
+            <tr><td>Active LOW</td><td><code>relay.value(0)</code></td><td>Relay OFF (วงจรเปิด)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 8. Lab exercises -->
+      <div class="section">
+        <div class="section-header"><span>📝</span> สรุปโจทย์ใบงานที่ 7 (ข้อ 1–10)</div>
+        <div class="section-body">
+          <table class="lab-table">
+            <tr><th>ข้อ</th><th>โจทย์</th><th>ความรู้ที่ใช้</th></tr>
+            <tr><td>1a</td><td>Microcontroller vs Microprocessor</td><td>ทฤษฎี IoT</td></tr>
+            <tr><td>1b</td><td>IoT vs Microcontroller เดิม</td><td>ทฤษฎี</td></tr>
+            <tr><td>1c–e</td><td>Controller / Sensor / Actuator 3 ชนิด</td><td>ทฤษฎี</td></tr>
+            <tr><td>2</td><td>ต่อวงจร LED (ไฟนอก/ในบอร์ด)</td><td>VCC, GND, Wokwi</td></tr>
+            <tr><td>3</td><td>LED Blink ทุก 0.5s</td><td><code>Pin, while, sleep</code></td></tr>
+            <tr><td>4</td><td>LED หมุนเวียนทุก 0.5s</td><td><code>list, for, on/off</code></td></tr>
+            <tr><td>5</td><td>อ่าน DHT22 อุณหภูมิ/ความชื้น</td><td><code>dht.DHT22, measure()</code></td></tr>
+            <tr><td>6</td><td>Relay เปิด 5s ปิด 5s</td><td><code>Pin(26), sleep(5)</code></td></tr>
+            <tr><td>7</td><td>LED 7 หลอด</td><td>pins list 7 ตัว</td></tr>
+            <tr><td>8</td><td>LED 1→7 แล้ว 7→1 วนซ้ำ</td><td><code>reversed(leds)</code></td></tr>
+            <tr><td>9</td><td>Relay เปิดเมื่อ temp &gt; 35°C</td><td>DHT22 + if/else</td></tr>
+            <tr><td>10</td><td>LDR → ไฟเปิดเมื่อมืด</td><td><code>ADC, ldr.read()</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end right col -->
+  </div>
+
+  <div class="footer">
+    📘 รายวิชาการโปรแกรมคอมพิวเตอร์ (Computer Programming) · ใบงานที่ 7: IoT – Internet of Thing · ผศ.ดร. สรายุทธ กรวิรัตน์ · สาขาวิชาวิศวกรรมคอมพิวเตอร์ · ปีการศึกษา 2568
+  </div>
+</div>
+</body>
+</html>
